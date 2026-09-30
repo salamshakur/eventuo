@@ -1,0 +1,93 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Source {
+  id             String    @id @default(cuid())
+  name           String
+  url            String
+  enabled        Boolean   @default(true)
+  lastSyncAt     DateTime?
+  lastSyncStatus String? // "success" | "error" | "partial"
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  events         Event[]
+  syncLogs       SyncLog[]
+}
+
+// Singleton row (fixed id) holding the one target zip + radius used in every
+// extraction prompt. Editable from /admin/settings.
+model Setting {
+  id          String   @id @default("target-area")
+  targetZip   String   @default("32801")
+  radiusMiles Int      @default(15)
+  updatedAt   DateTime @updatedAt
+}
+
+model Event {
+  id              String     @id @default(cuid())
+  sourceId        String
+  source          Source     @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  dedupeKey       String // hash of (title, startAt, venueName) — Gemini gives no stable id
+  title           String
+  description     String?
+  startAt         DateTime
+  endAt           DateTime?
+  venueName       String?
+  address         String?
+  city            String?
+  state           String?
+  zip             String?
+  isFree          Boolean    @default(false)
+  priceMin        Float?
+  priceMax        Float?
+  imageUrl        String?
+  url             String?
+  popularityScore Float      @default(0)
+  raw             Json? // original Gemini response item, for debugging
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+  tags            EventTag[]
+
+  @@unique([sourceId, dedupeKey])
+  @@index([startAt])
+}
+
+model Tag {
+  id     String     @id @default(cuid())
+  name   String     @unique
+  slug   String     @unique
+  events EventTag[]
+}
+
+model EventTag {
+  eventId String
+  tagId   String
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  tag     Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, tagId])
+}
+
+model SyncLog {
+  id            String    @id @default(cuid())
+  sourceId      String
+  source        Source    @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  startedAt     DateTime  @default(now())
+  finishedAt    DateTime?
+  status        String // "running" | "success" | "error" | "partial"
+  eventsFetched Int       @default(0)
+  eventsCreated Int       @default(0)
+  eventsUpdated Int       @default(0)
+  eventsSkipped Int       @default(0)
+  errorMessage  String?
+}
