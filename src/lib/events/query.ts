@@ -15,7 +15,6 @@ export interface EventQueryParams {
   sourceIds?: string[];
   freeOnly?: boolean;
   q?: string;
-  sort?: "date" | "popularity";
   page?: number;
   pageSize?: number;
 }
@@ -61,13 +60,10 @@ export async function queryEvents(params: EventQueryParams = {}): Promise<EventQ
     where.OR = [{ title: { contains: q } }, { description: { contains: q } }];
   }
 
-  const orderBy: Prisma.EventOrderByWithRelationInput =
-    params.sort === "popularity" ? { popularityScore: "desc" } : { startAt: "asc" };
-
   const [events, total] = await Promise.all([
     db.event.findMany({
       where,
-      orderBy,
+      orderBy: { startAt: "asc" },
       skip: (page - 1) * pageSize,
       take: pageSize,
       include: eventInclude,

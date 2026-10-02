@@ -12,7 +12,6 @@ export async function GET(request: NextRequest) {
     tags: tags ? tags.split(",").filter(Boolean) : undefined,
     sourceIds: sourceIds ? sourceIds.split(",").filter(Boolean) : undefined,
     freeOnly: sp.get("free") === "1",
-    sort: sp.get("sort") === "popularity" ? "popularity" : "date",
     page: sp.get("page") ? Number(sp.get("page")) : undefined,
     pageSize: sp.get("pageSize") ? Number(sp.get("pageSize")) : undefined,
   });

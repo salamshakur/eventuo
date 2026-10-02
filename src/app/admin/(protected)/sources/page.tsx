@@ -1,7 +1,15 @@
 import Link from "next/link";
+import { formatDistanceToNow } from "date-fns";
 import { db } from "@/lib/db";
 import { SourceEnabledToggle } from "@/components/admin/SourceEnabledToggle";
 import { DeleteSourceButton } from "@/components/admin/DeleteSourceButton";
+import { SyncSourceButton } from "@/components/admin/SyncSourceButton";
+
+const STATUS_STYLES: Record<string, string> = {
+  success: "text-emerald-600 dark:text-emerald-400",
+  partial: "text-amber-600 dark:text-amber-400",
+  error: "text-destructive",
+};
 
 export default async function AdminSourcesPage() {
   const sources = await db.source.findMany({ orderBy: { createdAt: "desc" } });
@@ -28,6 +36,7 @@ export default async function AdminSourcesPage() {
                 <th className="px-4 py-3">Name</th>
                 <th className="px-4 py-3">URL</th>
                 <th className="px-4 py-3">Enabled</th>
+                <th className="px-4 py-3">Sync</th>
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
@@ -49,6 +58,23 @@ export default async function AdminSourcesPage() {
                   </td>
                   <td className="px-4 py-3">
                     <SourceEnabledToggle sourceId={source.id} enabled={source.enabled} />
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex flex-col items-start gap-1.5">
+                      <span className="text-xs text-muted-foreground">
+                        {source.lastSyncAt ? (
+                          <>
+                            <span className={STATUS_STYLES[source.lastSyncStatus ?? ""]}>
+                              {source.lastSyncStatus}
+                            </span>{" "}
+                            · {formatDistanceToNow(source.lastSyncAt, { addSuffix: true })}
+                          </>
+                        ) : (
+                          "Never synced"
+                        )}
+                      </span>
+                      <SyncSourceButton sourceId={source.id} />
+                    </div>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">

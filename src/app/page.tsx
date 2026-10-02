@@ -27,7 +27,6 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       tags: parseList(get("tags")),
       sourceIds: parseList(get("sourceIds")),
       freeOnly: get("free") === "1",
-      sort: get("sort") === "popularity" ? "popularity" : "date",
       pageSize: TIMELINE_EVENT_LIMIT,
     }),
   ]);

@@ -1,6 +1,5 @@
 import { db } from "../src/lib/db";
 import { CATEGORIES } from "../src/lib/constants";
-import { computeDedupeKey } from "../src/lib/extraction/dedupeKey";
 
 // Deterministic PRNG so re-seeding produces the same demo data.
 function mulberry32(seed: number) {
@@ -137,16 +136,9 @@ async function main() {
     );
     const allTagSlugs = [category.slug, ...extraTags.map((t) => t.slug)];
 
-    const dedupeKey = `${computeDedupeKey({
-      title,
-      startAt: startAt.toISOString(),
-      venueName: venue.name,
-    })}-${i}`;
-
     await db.event.create({
       data: {
         sourceId: source.id,
-        dedupeKey,
         title,
         description: `Join us for ${title.toLowerCase()} at ${venue.name}. A great way to spend time in the Orlando area.`,
         startAt,
@@ -159,7 +151,6 @@ async function main() {
         priceMin,
         priceMax,
         imageUrl: `/images/categories/${category.slug}.svg`,
-        popularityScore: randInt(0, 100),
         tags: {
           create: allTagSlugs.map((slug) => ({ tagId: tagBySlug.get(slug)!.id })),
         },

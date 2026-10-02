@@ -34,31 +34,27 @@ model Setting {
 }
 
 model Event {
-  id              String     @id @default(cuid())
-  sourceId        String
-  source          Source     @relation(fields: [sourceId], references: [id], onDelete: Cascade)
-  dedupeKey       String // hash of (title, startAt, venueName) — Gemini gives no stable id
-  title           String
-  description     String?
-  startAt         DateTime
-  endAt           DateTime?
-  venueName       String?
-  address         String?
-  city            String?
-  state           String?
-  zip             String?
-  isFree          Boolean    @default(false)
-  priceMin        Float?
-  priceMax        Float?
-  imageUrl        String?
-  url             String?
-  popularityScore Float      @default(0)
-  raw             Json? // original Gemini response item, for debugging
-  createdAt       DateTime   @default(now())
-  updatedAt       DateTime   @updatedAt
-  tags            EventTag[]
+  id          String     @id @default(cuid())
+  sourceId    String
+  source      Source     @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  startAt     DateTime
+  endAt       DateTime?
+  venueName   String?
+  address     String?
+  city        String?
+  state       String?
+  zip         String?
+  isFree      Boolean    @default(false)
+  priceMin    Float?
+  priceMax    Float?
+  imageUrl    String?
+  url         String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  tags        EventTag[]
 
-  @@unique([sourceId, dedupeKey])
   @@index([startAt])
 }
 

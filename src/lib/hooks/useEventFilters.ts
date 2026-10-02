@@ -3,8 +3,6 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo } from "react";
 
-export type SortOption = "date" | "popularity";
-
 export function useEventFilters() {
   const router = useRouter();
   const pathname = usePathname();
@@ -20,7 +18,6 @@ export function useEventFilters() {
     [searchParams]
   );
   const free = searchParams.get("free") === "1";
-  const sort: SortOption = searchParams.get("sort") === "popularity" ? "popularity" : "date";
 
   const update = useCallback(
     (updates: Record<string, string | null>) => {
@@ -53,10 +50,6 @@ export function useEventFilters() {
 
   const setQuery = useCallback((value: string) => update({ q: value || null }), [update]);
   const setFree = useCallback((value: boolean) => update({ free: value ? "1" : null }), [update]);
-  const setSort = useCallback(
-    (value: SortOption) => update({ sort: value === "date" ? null : value }),
-    [update]
-  );
 
   const clearAll = useCallback(() => {
     router.push(pathname);
@@ -69,12 +62,10 @@ export function useEventFilters() {
     tags,
     sourceIds,
     free,
-    sort,
     toggleTag,
     toggleSource,
     setQuery,
     setFree,
-    setSort,
     clearAll,
     activeFilterCount,
   };
