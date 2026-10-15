@@ -25,8 +25,8 @@ const globalForScheduler = globalThis as unknown as { syncSchedulerStarted?: boo
 export function startScheduler(): void {
   if (globalForScheduler.syncSchedulerStarted) return;
 
-  if (!process.env.GEMINI_API_KEY) {
-    console.warn("[sync] SYNC_SCHEDULE_ENABLED is on but GEMINI_API_KEY is not set — scheduler not started.");
+  if (!process.env.ANTHROPIC_API_KEY) {
+    console.warn("[sync] SYNC_SCHEDULE_ENABLED is on but ANTHROPIC_API_KEY is not set — scheduler not started.");
     return;
   }
 

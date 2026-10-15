@@ -1,8 +1,7 @@
 import { db } from "@/lib/db";
 import { CATEGORIES } from "@/lib/constants";
 import { getTargetArea } from "@/lib/settings";
-import { extractEventsFromSource } from "@/lib/extraction/gemini";
-import type { ExtractedEvent } from "@/lib/extraction/parse";
+import { extractEvents, type ExtractedEvent } from "@/lib/extraction/claude";
 
 export class SourceNotFoundError extends Error {
   constructor() {
@@ -20,25 +19,35 @@ export interface SyncResult {
   errorMessage?: string;
 }
 
-const categoryNameBySlug = new Map<string, string>(CATEGORIES.map((c) => [c.slug, c.name]));
-
 // Module state resets on every hot reload in dev, so keep it on globalThis.
 const globalForSync = globalThis as unknown as { syncingSources?: Set<string> };
 const syncingSources = (globalForSync.syncingSources ??= new Set<string>());
 
-export async function storeEvents(sourceId: string, events: ExtractedEvent[]): Promise<number> {
-  if (events.length === 0) return 0;
+function toDate(value?: string | null): Date | undefined {
+  const date = value ? new Date(value) : undefined;
+  return date && !Number.isNaN(date.getTime()) ? date : undefined;
+}
+
+// Event links end up in href/src attributes, so only accept http(s).
+function toHttpUrl(value?: string | null): string | undefined {
+  return value && /^https?:\/\//i.test(value) ? value : undefined;
+}
+
+export async function storeEvents(sourceId: string, events: ExtractedEvent[]) {
+  const valid = events.filter((event) => toDate(event.startAt));
 
   await db.$transaction(
-    events.map((event) => {
-      const firstTag = event.tags[0];
+    valid.map((event) => {
+      const categories = CATEGORIES.filter((c) => event.tags.includes(c.name)).slice(0, 3);
+      const firstCategory = categories[0];
+
       return db.event.create({
         data: {
           sourceId,
           title: event.title,
           description: event.description,
-          startAt: event.startAt,
-          endAt: event.endAt,
+          startAt: toDate(event.startAt)!,
+          endAt: toDate(event.endAt),
           venueName: event.venueName,
           address: event.address,
           city: event.city,
@@ -47,17 +56,14 @@ export async function storeEvents(sourceId: string, events: ExtractedEvent[]): P
           isFree: event.isFree,
           priceMin: event.priceMin,
           priceMax: event.priceMax,
+          url: toHttpUrl(event.url),
           // Fall back to the category placeholder so cards never render blank.
-          imageUrl: event.imageUrl ?? (firstTag ? `/images/categories/${firstTag}.svg` : undefined),
-          url: event.url,
+          imageUrl:
+            toHttpUrl(event.imageUrl) ??
+            (firstCategory ? `/images/categories/${firstCategory.slug}.svg` : undefined),
           tags: {
-            create: event.tags.map((slug) => ({
-              tag: {
-                connectOrCreate: {
-                  where: { slug },
-                  create: { slug, name: categoryNameBySlug.get(slug) ?? slug },
-                },
-              },
+            create: categories.map(({ slug, name }) => ({
+              tag: { connectOrCreate: { where: { slug }, create: { slug, name } } },
             })),
           },
         },
@@ -65,7 +71,7 @@ export async function storeEvents(sourceId: string, events: ExtractedEvent[]): P
     })
   );
 
-  return events.length;
+  return { created: valid.length, skipped: events.length - valid.length };
 }
 
 export async function runSyncForSource(sourceId: string): Promise<SyncResult> {
@@ -73,35 +79,28 @@ export async function runSyncForSource(sourceId: string): Promise<SyncResult> {
   if (!source) throw new SourceNotFoundError();
 
   const base = { sourceId: source.id, sourceName: source.name };
+  const empty = { eventsFetched: 0, eventsCreated: 0, eventsSkipped: 0 };
 
   if (syncingSources.has(source.id)) {
-    return {
-      ...base,
-      status: "error",
-      eventsFetched: 0,
-      eventsCreated: 0,
-      eventsSkipped: 0,
-      errorMessage: "A sync for this source is already running.",
-    };
+    return { ...base, ...empty, status: "error", errorMessage: "A sync for this source is already running." };
   }
 
   syncingSources.add(source.id);
   const log = await db.syncLog.create({ data: { sourceId: source.id, status: "running" } });
 
   try {
-    const targetArea = await getTargetArea();
-    const parsed = await extractEventsFromSource(source, targetArea);
-    const created = await storeEvents(source.id, parsed.events);
-    const status = parsed.skipped > 0 ? "partial" : "success";
+    const events = await extractEvents(source, await getTargetArea());
+    const { created, skipped } = await storeEvents(source.id, events);
+    const status = skipped > 0 ? "partial" : "success";
 
     await db.syncLog.update({
       where: { id: log.id },
       data: {
         status,
         finishedAt: new Date(),
-        eventsFetched: parsed.total,
+        eventsFetched: events.length,
         eventsCreated: created,
-        eventsSkipped: parsed.skipped,
+        eventsSkipped: skipped,
       },
     });
     await db.source.update({
@@ -109,13 +108,7 @@ export async function runSyncForSource(sourceId: string): Promise<SyncResult> {
       data: { lastSyncAt: new Date(), lastSyncStatus: status },
     });
 
-    return {
-      ...base,
-      status,
-      eventsFetched: parsed.total,
-      eventsCreated: created,
-      eventsSkipped: parsed.skipped,
-    };
+    return { ...base, status, eventsFetched: events.length, eventsCreated: created, eventsSkipped: skipped };
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
 
@@ -128,7 +121,7 @@ export async function runSyncForSource(sourceId: string): Promise<SyncResult> {
       data: { lastSyncAt: new Date(), lastSyncStatus: "error" },
     });
 
-    return { ...base, status: "error", eventsFetched: 0, eventsCreated: 0, eventsSkipped: 0, errorMessage };
+    return { ...base, ...empty, status: "error", errorMessage };
   } finally {
     syncingSources.delete(source.id);
   }
