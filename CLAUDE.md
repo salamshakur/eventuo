@@ -6,11 +6,11 @@ Personal site that shows upcoming events around an Orlando zip code as a scrolli
 
 ## Run it
 
+Prerequisites: Node 20+, the [1Password CLI](https://developer.1password.com/docs/cli/) (`brew install 1password-cli`) with Settings → Developer → "Integrate with 1Password CLI" turned on in the desktop app.
+
 ```bash
 npm install                  # also runs `prisma generate`
-cp .env.example .env         # then fill it in (see below)
-npx prisma migrate deploy    # create the tables
-npm run db:seed              # 60 fake events under a disabled "Sample Data" source
+npm run setup                # creates .env from 1Password, runs migrations, seeds 60 fake events
 npm run dev                  # http://localhost:3000 — admin at /admin
 ```
 
@@ -19,9 +19,13 @@ Check work with `npx tsc --noEmit` and `npx eslint src scripts --max-warnings=0`
 
 ## Environment (`.env`, gitignored — restart the dev server after editing)
 
-- `DATABASE_URL` — SQLite file. **Must be an absolute path** (`file:/abs/path/prisma/dev.db`). A relative path resolves differently for the Prisma CLI and for Next/Turbopack and fails with "unable to open database file".
-- `ADMIN_PASSWORD`, `SESSION_SECRET` — admin login (signed JWT cookie via `jose`).
-- `ANTHROPIC_API_KEY` — used by Sync. `CLAUDE_MODEL` optional (default `claude-opus-5-5`). `SYNC_SCHEDULE_ENABLED="true"` turns on the daily scheduler (off by default).
+`.env.example` is a **1Password template**, not a placeholder file: it holds `op://` references (vault "SWE Projects", item "orlando-events") for `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` and `ANTHROPIC_API_KEY`. `scripts/setup-env.sh` runs `op inject -i .env.example -o .env`, then overwrites `DATABASE_URL` with the current folder's absolute path. It skips if `.env` already exists; to pick up a rotated secret, delete `.env` and re-run `npm run setup`. Don't put `op://` text in comments in `.env.example` (inject tries to resolve it), and don't add `op inject` to `postinstall`.
+
+- `DATABASE_URL` — SQLite file. **Must be an absolute path** (`file:/abs/path/prisma/dev.db`). A relative path resolves differently for the Prisma CLI and for Next/Turbopack and fails with "unable to open database file". Machine-specific, so the setup script rewrites it.
+- `ADMIN_PASSWORD`, `SESSION_SECRET` — admin login (signed JWT cookie via `jose`). Keep identical across devices.
+- `ANTHROPIC_API_KEY` — used by Sync.
+- Optional, not in the template (add by hand to `.env`): `CLAUDE_MODEL` (default `claude-opus-5-5`), `SYNC_SCHEDULE_ENABLED="true"` to turn on the daily scheduler (off by default).
+- The database (`prisma/dev.db`) is per-device and not synced.
 
 ## Stack
 

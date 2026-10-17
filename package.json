@@ -10,7 +10,8 @@
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "setup": "sh scripts/setup-env.sh && prisma migrate deploy && prisma db seed"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
