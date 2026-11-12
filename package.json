@@ -1,5 +1,5 @@
 {
-  "name": "orlando-events",
+  "name": "eventuo",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,8 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "setup": "sh scripts/setup-env.sh && prisma migrate deploy && prisma db seed"
+    "setup": "sh scripts/setup-env.sh && prisma migrate deploy && prisma db seed",
+    "poc": "tsx --env-file=.env scripts/poc/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
@@ -39,6 +40,8 @@
     "dotenv": "^18.0.4",
     "eslint": "^9",
     "eslint-config-next": "16.3.6",
+    "node-html-markdown": "^2.0.0",
+    "playwright-core": "^1.65.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

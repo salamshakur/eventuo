@@ -1,8 +1,19 @@
 @AGENTS.md
 
-# Orlando Events
+# Eventuo
 
-Personal site that shows upcoming events around an Orlando zip code as a scrolling, day-by-day timeline. You keep a list of source websites in the admin; "Sync now" (or an opt-in daily scheduler) has Claude read each page and return events, which are saved to SQLite. Offline demo data is built in.
+An AI-powered personal events calendar ("tell us where to look, and your calendar fills itself"). Renamed from *Orlando Events* in November 2026; the GitHub repo is `salamshakur/eventuo`.
+
+**Where the project is going, and what matters now:**
+
+- [docs/product.md](docs/product.md) — the target product, its features (from the design mockup), and a table of how far today's code is from it.
+- [docs/mvp-extraction-poc.md](docs/mvp-extraction-poc.md) — **the current priority.** Prove that a model can extract events from arbitrary pages (static and JavaScript-rendered) without per-site scrapers. Method, how to run, results so far.
+- [docs/research/how-llms-read-the-web.md](docs/research/how-llms-read-the-web.md) — how provider fetch tools work, and papers.
+- [docs/deferred-concerns.md](docs/deferred-concerns.md) — security, prompt injection, legal, cost. Parked on purpose until the proof of concept has an answer; don't start on them unasked.
+- [docs/blog/outline.md](docs/blog/outline.md) — the planned write-up. Every claim in it must trace to a saved run.
+- The interface will be redesigned later; don't invest in UI polish now.
+
+**What the code is today:** still the earlier single-user app. Personal site that shows upcoming events around an Orlando zip code as a scrolling, day-by-day timeline. You keep a list of source websites in the admin; "Sync now" (or an opt-in daily scheduler) has Claude read each page and return events, which are saved to SQLite. Offline demo data is built in.
 
 ## Run it
 
@@ -19,7 +30,7 @@ Check work with `npx tsc --noEmit` and `npx eslint src scripts --max-warnings=0`
 
 ## Environment (`.env`, gitignored — restart the dev server after editing)
 
-`.env.example` is a **1Password template**, not a placeholder file: it holds `op://` references (vault "SWE Projects", item "orlando-events") for `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` and `ANTHROPIC_API_KEY`. `scripts/setup-env.sh` runs `op inject -i .env.example -o .env`, then overwrites `DATABASE_URL` with the current folder's absolute path. It skips if `.env` already exists; to pick up a rotated secret, delete `.env` and re-run `npm run setup`. Don't put `op://` text in comments in `.env.example` (inject tries to resolve it), and don't add `op inject` to `postinstall`.
+`.env.example` is a **1Password template**, not a placeholder file: it holds `op://` references (vault "SWE Projects", item "orlando-events" — still under the old name; the references use IDs, so renaming the item is safe) for `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` and `ANTHROPIC_API_KEY`. `scripts/setup-env.sh` runs `op inject -i .env.example -o .env`, then overwrites `DATABASE_URL` with the current folder's absolute path. It skips if `.env` already exists; to pick up a rotated secret, delete `.env` and re-run `npm run setup`. Don't put `op://` text in comments in `.env.example` (inject tries to resolve it), and don't add `op inject` to `postinstall`.
 
 - `DATABASE_URL` — SQLite file. **Must be an absolute path** (`file:/abs/path/prisma/dev.db`). A relative path resolves differently for the Prisma CLI and for Next/Turbopack and fails with "unable to open database file". Machine-specific, so the setup script rewrites it.
 - `ADMIN_PASSWORD`, `SESSION_SECRET` — admin login (signed JWT cookie via `jose`). Keep identical across devices.
@@ -37,7 +48,8 @@ Next.js 16 (App Router, TypeScript), Tailwind v4 + shadcn/ui (built on Base UI, 
 - `prisma/seed.ts` — deterministic demo data (mulberry32 seed 42). It only deletes events of source id `seed-sample-source`.
 - `src/lib/events/` — `query.ts` (filtering via URL params `q`, `tags`, `sourceIds`, `free`) and `groupByDate.ts`.
 - `src/components/timeline/` — `TimelineBrowse` (IntersectionObserver scroll-spy), `TimelineRail`, `DateChipStrip`, `DaySection`. Event detail is a full page plus an intercepted modal (`src/app/@modal`).
-- `src/lib/extraction/claude.ts` + `prompt.ts` — the Claude call and the editable `EVENT_PROMPT`.
+- `src/lib/extraction/claude.ts` + `prompt.ts` — the Claude calls and the editable prompts. Two paths share one schema and one set of rules: `extractWithHostedFetch` (Claude fetches the page with the hosted `web_fetch` tool; this is what sync uses via `extractEvents`) and `extractFromPageText` (we pass page text in; no tools).
+- `scripts/poc/` — the extraction proof of concept: `run.ts` (runner, `npm run poc`), `html.ts` (fetch, headless-Chrome render through `playwright-core`, HTML → Markdown, JSON-LD parsing), `score.ts` (matching against answer keys). Test pages are in `poc/sources.json`, hand-made answer keys in `poc/gold/`, run outputs in `poc/results/` (gitignored).
 - `src/lib/sync/runSync.ts`, `scheduler.ts`; `src/instrumentation.ts` starts the scheduler.
 - `src/proxy.ts` — guards `/admin` and `/api/admin` (Next 16 renamed `middleware` to `proxy`; the export is `proxy`).
 - `scripts/print-claude-request.ts` — prints the exact request the app sends to Claude, for pasting into Postman.
@@ -62,5 +74,7 @@ Next.js 16 (App Router, TypeScript), Tailwind v4 + shadcn/ui (built on Base UI, 
 ## Status
 
 - Done: browse timeline, filters, event detail, admin (sources, settings, Sync now), Claude extraction and sync, light/dark theme, GitHub repo (private).
-- **Not yet verified with a real API key**: the live Claude call (web fetch + structured output together). Everything else was tested with stubbed responses.
+- **Not yet verified with a real API key**: the live Claude call (web fetch + structured output together). Everything else was tested with stubbed responses. On 12 Nov 2026 the key from 1Password was rejected by the API (`401 invalid x-api-key`), so the proof of concept's three model strategies are also unrun; only its no-model page probe has results.
+- Answer keys in `poc/gold/` must be written by a person from the live page, never generated by a model.
+- `scripts/poc/html.ts` fetches whatever URL it is given with no protection against internal addresses. Keep it to URLs in `poc/sources.json`; don't wire it to user input.
 - Not built: a sync-logs page in the admin, loading/error states, keyboard and focus polish, dedupe, deployment (currently local only).

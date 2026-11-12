@@ -1,0 +1,14 @@
+{
+  "area": { "targetZip": "32801", "radiusMiles": 15 },
+  "timeZone": "America/New_York",
+  "sources": [
+    { "id": "dr-phillips", "name": "Dr. Phillips Center", "url": "https://www.drphillipscenter.org/events/" },
+    { "id": "city-of-orlando", "name": "City of Orlando", "url": "https://www.orlando.gov/Events" },
+    { "id": "visit-orlando", "name": "Visit Orlando", "url": "https://www.visitorlando.com/events/" },
+    { "id": "ucf", "name": "UCF Events", "url": "https://events.ucf.edu/" },
+    { "id": "orlando-weekly", "name": "Orlando Weekly", "url": "https://www.orlandoweekly.com/orlando/EventSearch" },
+    { "id": "plaza-live", "name": "The Plaza Live", "url": "https://www.plazaliveorlando.org/shows" },
+    { "id": "downtown-orlando", "name": "Downtown Orlando", "url": "https://www.downtownorlando.com/Events" },
+    { "id": "leu-gardens", "name": "Harry P. Leu Gardens", "url": "https://www.leugardens.org/events/" }
+  ]
+}

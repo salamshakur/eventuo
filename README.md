@@ -1,13 +1,30 @@
-# Orlando Events
+# Eventuo
 
-A personal site that shows upcoming events around an Orlando zip code as a scrolling, day-by-day timeline. You keep a list of source websites in the admin area; "Sync now" (or an optional daily scheduler) has Claude read each page and extract events, which are saved to a local SQLite database. Built-in demo data lets you try everything offline.
+An AI-powered personal events calendar: **tell us where to look, and your calendar fills itself.** Users add any website URLs they care about, and once a day a model reads each page, extracts the upcoming events, and proposes them for the user's calendar.
+
+Formerly *Orlando Events*.
+
+## Status
+
+The code in this repository is still the earlier single-user app: it shows upcoming events around one Orlando ZIP code as a day-by-day timeline. You keep a list of source websites in the admin area; "Sync now" (or an optional daily scheduler) has Claude read each page and extract events, which are saved to a local SQLite database. Built-in demo data lets you try everything offline.
+
+The current work is a proof of concept for the question the whole product depends on: can a model read any events page accurately, with no scraper written per site?
+
+| Document | What it covers |
+|---|---|
+| [docs/product.md](docs/product.md) | What Eventuo is, its features, and how far the code is from it |
+| [docs/mvp-extraction-poc.md](docs/mvp-extraction-poc.md) | The MVP question, the test method, how to run it, results so far |
+| [docs/research/how-llms-read-the-web.md](docs/research/how-llms-read-the-web.md) | How Claude, Gemini and ChatGPT fetch pages, and related papers |
+| [docs/deferred-concerns.md](docs/deferred-concerns.md) | Security, legal and cost questions parked until the proof of concept is done |
+| [docs/blog/outline.md](docs/blog/outline.md) | Outline of the planned write-up |
 
 **Stack:** Next.js 16 (App Router, TypeScript), Tailwind v4 + shadcn/ui, Prisma 6.19.3 (pinned on purpose) with SQLite, and the Anthropic SDK.
 
 ## Prerequisites
 
 - **Node.js 20+** and npm
-- **1Password desktop app**, signed in, with the vault **SWE Projects** and an item **orlando-events** containing the fields `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` and `ANTHROPIC_API_KEY`
+- **1Password desktop app**, signed in, with the vault **SWE Projects** and an item **orlando-events** containing the fields `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET` and `ANTHROPIC_API_KEY`. The item still has the project's old name; `.env.example` refers to it by ID, so it can be renamed without breaking setup
+- **Google Chrome**, only for the `rendered-text` strategy of the extraction proof of concept
 - **1Password CLI:**
   ```bash
   brew install 1password-cli
@@ -17,8 +34,8 @@ A personal site that shows upcoming events around an Orlando zip code as a scrol
 ## First-time setup
 
 ```bash
-git clone https://github.com/salamshakur/orlando-events.git
-cd orlando-events
+git clone https://github.com/salamshakur/eventuo.git
+cd eventuo
 npm install
 npm run setup
 npm run dev
@@ -69,6 +86,8 @@ Secrets live in 1Password, so on each new device: install the 1Password CLI, clo
 | `npm run db:seed` | Re-seed demo events |
 | `npm run db:studio` | Open Prisma Studio (data GUI) |
 | `npm run db:migrate` | Create a migration after editing `prisma/schema.prisma` |
+| `npm run poc -- --probe` | Extraction proof of concept: fetch and measure the test pages, no model calls |
+| `npm run poc` | Extraction proof of concept: run every strategy on every test source (uses the API key) |
 | `npm run lint` | ESLint |
 | `npx tsc --noEmit` | Type check |
 
@@ -88,5 +107,7 @@ Secrets live in 1Password, so on each new device: install the 1Password CLI, clo
 - `src/components/`: timeline, filters, events, admin and UI components
 - `src/proxy.ts`: guards `/admin` and `/api/admin`
 - `scripts/`: setup script, placeholder-image generator, and `print-claude-request.ts` (prints the exact request sent to Claude)
+- `scripts/poc/` and `poc/`: the extraction proof of concept (runner, test sources, answer keys)
+- `docs/`: product, MVP, research and write-up documents
 
 See `CLAUDE.md` for design decisions and known gotchas.

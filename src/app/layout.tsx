@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Orlando Events",
-  description: "Daily events happening around Orlando, aggregated in one place.",
+  title: "Eventuo",
+  description: "An AI-powered personal events calendar. Tell us where to look, and your calendar fills itself.",
 };
 
 export default function RootLayout({ children, modal }: LayoutProps<"/">) {

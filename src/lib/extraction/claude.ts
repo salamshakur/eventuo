@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { CATEGORIES } from "@/lib/constants";
-import { buildPrompt } from "./prompt";
+import { buildPrompt, PAGE_TEXT_PROMPT } from "./prompt";
 
 const MODEL = process.env.CLAUDE_MODEL || "claude-opus-5-5";
 
@@ -33,37 +33,56 @@ const eventsSchema = z.object({ events: z.array(eventSchema) });
 
 export type ExtractedEvent = z.infer<typeof eventSchema>;
 
+export type ExtractionUsage = { inputTokens: number; outputTokens: number; webFetches: number };
+export type ExtractionResult = { events: ExtractedEvent[]; usage: ExtractionUsage; model: string };
+
 type Source = { name: string; url: string };
 type Area = { targetZip: string; radiusMiles: number };
 
+function promptValues(source: Source, area: Area) {
+  return { sourceName: source.name, sourceUrl: source.url, zip: area.targetZip, radius: area.radiusMiles };
+}
+
 // The exact request sent to Claude (also what to paste into Postman).
+// Claude reads the page itself with Anthropic's hosted web_fetch tool.
 export function buildRequest(source: Source, area: Area) {
   return {
     model: MODEL,
     max_tokens: 16000,
     tools: [{ type: "web_fetch_20260209" as const, name: "web_fetch" as const, max_uses: 3 }],
+    messages: [{ role: "user" as const, content: buildPrompt(promptValues(source, area)) }],
+    output_config: { format: zodOutputFormat(eventsSchema) },
+  };
+}
+
+// Same schema and rules, but the page text is fetched (or browser-rendered) by
+// us and passed in the message, so Claude has no tools at all.
+export function buildPageTextRequest(source: Source, area: Area, pageText: string) {
+  return {
+    model: MODEL,
+    max_tokens: 16000,
     messages: [
       {
         role: "user" as const,
-        content: buildPrompt({
-          sourceName: source.name,
-          sourceUrl: source.url,
-          zip: area.targetZip,
-          radius: area.radiusMiles,
-        }),
+        content: [
+          { type: "text" as const, text: `<page url="${source.url}">\n${pageText}\n</page>` },
+          { type: "text" as const, text: buildPrompt(promptValues(source, area), PAGE_TEXT_PROMPT) },
+        ],
       },
     ],
     output_config: { format: zodOutputFormat(eventsSchema) },
   };
 }
 
-export async function extractEvents(source: Source, area: Area): Promise<ExtractedEvent[]> {
+type ExtractionRequest = ReturnType<typeof buildRequest> | ReturnType<typeof buildPageTextRequest>;
+
+async function send(request: ExtractionRequest): Promise<ExtractionResult> {
   if (!process.env.ANTHROPIC_API_KEY) {
     throw new Error("ANTHROPIC_API_KEY is not set. Add it to .env and restart the server.");
   }
 
   const client = new Anthropic();
-  const response = await client.messages.parse(buildRequest(source, area)).catch((error) => {
+  const response = await client.messages.parse(request).catch((error) => {
     if (error instanceof Anthropic.APIError) {
       throw new Error(`Claude API error ${error.status}: ${error.error?.error?.message ?? error.message}`);
     }
@@ -82,5 +101,26 @@ export async function extractEvents(source: Source, area: Area): Promise<Extract
     );
   }
 
-  return response.parsed_output.events;
+  return {
+    events: response.parsed_output.events,
+    model: response.model,
+    usage: {
+      inputTokens: response.usage.input_tokens,
+      outputTokens: response.usage.output_tokens,
+      webFetches: response.usage.server_tool_use?.web_fetch_requests ?? 0,
+    },
+  };
+}
+
+export function extractWithHostedFetch(source: Source, area: Area): Promise<ExtractionResult> {
+  return send(buildRequest(source, area));
+}
+
+export function extractFromPageText(source: Source, area: Area, pageText: string): Promise<ExtractionResult> {
+  return send(buildPageTextRequest(source, area, pageText));
+}
+
+// What the app's sync uses today.
+export async function extractEvents(source: Source, area: Area): Promise<ExtractedEvent[]> {
+  return (await extractWithHostedFetch(source, area)).events;
 }

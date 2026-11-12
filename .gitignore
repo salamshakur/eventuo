@@ -46,3 +46,6 @@ next-env.d.ts
 # sqlite
 /prisma/dev.db
 /prisma/dev.db-journal
+
+# extraction proof-of-concept run outputs
+/poc/results/
