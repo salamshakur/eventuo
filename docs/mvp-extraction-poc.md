@@ -59,6 +59,8 @@ npm run poc
 
 Runs every strategy on every source. Narrow it with `--source dr-phillips,ucf` or `--strategy http-text,rendered-text`. Results are written to `poc/results/<timestamp>/` (not committed), with a `summary.md` table.
 
+**Cost warning:** the full run makes 22 model calls, takes about 12 minutes, and costs an estimated $4 to $5 at Opus 5.5 prices. Try one source and one strategy first. Plain-language explanation of each strategy and the exact prompts: [how-the-test-works.md](how-the-test-works.md).
+
 Requirements: `ANTHROPIC_API_KEY` in `.env`, and Google Chrome installed (the `rendered-text` strategy drives it headlessly).
 
 | File | Purpose |
@@ -115,15 +117,51 @@ What this shows, before any model is involved:
 - **Bot blocking is real.** One of eight sources refuses both a plain fetch and headless Chrome. The product needs a clear "couldn't read this page" state, as the mockup already shows.
 - **Pages are small.** At roughly four characters per token these are about 1,500 to 23,000 tokens each, so model cost per page is modest.
 
-### Model runs: blocked
+### 14 November 2026: first model run (Claude Opus 5.5, no answer keys yet)
 
-The first live run failed on every model call with `401 invalid x-api-key`. The key stored in 1Password for this project is rejected by the Claude API. Until it is replaced, the three model strategies are untested, and the app's "Sync now" has still never run against the real API.
+All four strategies on all eight sources, one run each (results in `poc/results/`, not committed). **There are no answer keys yet, so precision and recall are not measured.** What follows is agreement between strategies plus a manual look at the outputs. It shows where the strategies differ, not which one is right.
 
-To fix: put a working key in the 1Password item, delete `.env`, and run `npm run setup`.
+Events returned (`—` means the strategy could not get the page):
+
+| Source | `json-ld` | `hosted-fetch` | `http-text` | `rendered-text` |
+|---|---|---|---|---|
+| Dr. Phillips Center | — | 0 | — (403) | — (403) |
+| City of Orlando | 0 | 10 | 8 | 10 |
+| Visit Orlando | 0 | 0 | 0 | 5 |
+| UCF Events | 0 | 2 | 2 | 2 |
+| Orlando Weekly | 0 | 1 | 1 | 1 |
+| The Plaza Live | 0 | 54 | 53 | 54 |
+| Downtown Orlando | 0 | 10 | 10 | 10 |
+| Harry P. Leu Gardens | 0 | 0 | 0 | 0 |
+
+Tokens, summed over the sources each strategy could read:
+
+| Strategy | Input tokens | Output tokens | Time per page |
+|---|---|---|---|
+| `hosted-fetch` | about 458,000 | about 21,500 | 13 to 31 s (103 s for The Plaza Live) |
+| `http-text` | about 126,000 | about 30,500 | 3 to 21 s (101 s for The Plaza Live) |
+| `rendered-text` | about 133,000 | about 23,000 | 7 to 26 s (107 s for The Plaza Live) |
+
+The whole run took about twelve minutes, because sources and strategies run one after another.
+
+What it suggests (nothing here is scored):
+
+- **Owning the fetch looks viable.** Where all three routes agree (UCF, Orlando Weekly, Downtown Orlando, and The Plaza Live to within one event), `http-text` and `rendered-text` match the hosted tool while using a quarter to a third of its input tokens. The hosted tool adds roughly 26,000 input tokens to every call before it reads a page; on Dr. Phillips, where it fetched nothing, it still used 26,544. This looks like setup overhead for the tool's dynamic filtering, which I have not confirmed.
+- **JavaScript-rendered pages are real.** Visit Orlando returned 5 events only when rendered. Both plain-text routes, including the hosted tool, returned none, which matches Anthropic's documented limitation. It is one site, so it shows the failure exists, not how common it is.
+- **A blocked page can look like success.** Dr. Phillips returned HTTP 403 to both of our fetchers, and the hosted tool returned 0 events with no error. An empty result must be treated as "couldn't read" until shown otherwise, or the sync log will say "success".
+- **The routes disagree on City of Orlando.** Each returned a different mix of 8 to 10 events, and each stopped at about ten, which may be the page's own limit. Deciding which set is right needs an answer key.
+- **Most events have no time, and midnight is used as a stand-in.** Most come back as `T00:00`, which is the model filling in a time the page doesn't give. The schema needs a way to say "no time", or the calendar will show these events at midnight. UCF is the exception and gave real times (17:30, 19:30).
+- **Harry P. Leu Gardens returned 0 everywhere because the test URL is wrong.** `leugardens.org/events/` is a landing page that links to a separate "Calendar of Events" page, so zero was probably correct for that URL. The source needs a better URL.
+- **Long pages are slow whichever route is used.** The Plaza Live lists 54 shows, and about 100 seconds spent writing them out dominates each route. A daily sync of a big page is slow and is where most output cost goes.
+- **`json-ld` found nothing anywhere**, as the probe predicted.
+
+Estimated spend: about 717,000 input and 75,000 output tokens, roughly $4 to $5 at Opus 5.5 prices. This is estimated from the token counts, not read from a bill.
+
+Not yet tested: accuracy against answer keys, run-to-run variation, cheaper models, a page with no events, whether anything was invented, and whether events beyond the first couple of days are being dropped (most pages returned only 14 and 15 November).
 
 ## Next steps
 
-1. Replace the API key and run `npm run poc` for a first look at all four strategies.
+1. Fix the Harry P. Leu Gardens URL, and decide how an event with no time is represented.
 2. Write answer keys for at least five sources, including Visit Orlando (needs rendering) and one long page (City of Orlando).
 3. Widen the test set past Orlando: a Squarespace venue site, a page built on a JavaScript framework, a calendar-grid page, a page with recurring events ("every Tuesday"), and a page with no events at all (to catch invention).
 4. Repeat each run three times. Model output varies between runs, and a strategy that is right two times out of three is not good enough.

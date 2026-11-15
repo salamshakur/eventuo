@@ -14,6 +14,8 @@ The current work is a proof of concept for the question the whole product depend
 |---|---|
 | [docs/product.md](docs/product.md) | What Eventuo is, its features, and how far the code is from it |
 | [docs/mvp-extraction-poc.md](docs/mvp-extraction-poc.md) | The MVP question, the test method, how to run it, results so far |
+| [docs/how-the-test-works.md](docs/how-the-test-works.md) | Plain-language guide to the four strategies, the exact prompts, and the size and cost of a run |
+| [docs/troubleshooting.md](docs/troubleshooting.md) | The API key 401, commit signing, blocked sites, zero-event results |
 | [docs/research/how-llms-read-the-web.md](docs/research/how-llms-read-the-web.md) | How Claude, Gemini and ChatGPT fetch pages, and related papers |
 | [docs/deferred-concerns.md](docs/deferred-concerns.md) | Security, legal and cost questions parked until the proof of concept is done |
 | [docs/blog/outline.md](docs/blog/outline.md) | Outline of the planned write-up |
@@ -88,6 +90,7 @@ Secrets live in 1Password, so on each new device: install the 1Password CLI, clo
 | `npm run db:migrate` | Create a migration after editing `prisma/schema.prisma` |
 | `npm run poc -- --probe` | Extraction proof of concept: fetch and measure the test pages, no model calls |
 | `npm run poc` | Extraction proof of concept: run every strategy on every test source (uses the API key) |
+| `GET /api/dev/claude-check` | Dev-only endpoint (with `npm run dev` running): sends Claude one tiny message to confirm `ANTHROPIC_API_KEY` works |
 | `npm run lint` | ESLint |
 | `npx tsc --noEmit` | Type check |
 
