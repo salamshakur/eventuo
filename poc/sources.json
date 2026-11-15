@@ -8,7 +8,6 @@
     { "id": "ucf", "name": "UCF Events", "url": "https://events.ucf.edu/" },
     { "id": "orlando-weekly", "name": "Orlando Weekly", "url": "https://www.orlandoweekly.com/orlando/EventSearch" },
     { "id": "plaza-live", "name": "The Plaza Live", "url": "https://www.plazaliveorlando.org/shows" },
-    { "id": "downtown-orlando", "name": "Downtown Orlando", "url": "https://www.downtownorlando.com/Events" },
-    { "id": "leu-gardens", "name": "Harry P. Leu Gardens", "url": "https://www.leugardens.org/events/" }
+    { "id": "downtown-orlando", "name": "Downtown Orlando", "url": "https://www.downtownorlando.com/Events" }
   ]
 }

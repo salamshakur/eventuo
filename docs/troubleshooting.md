@@ -58,7 +58,7 @@ Some sites refuse automated visitors. Dr. Phillips Center returns HTTP 403 to bo
 Zero can mean three different things, and the results alone do not say which:
 
 1. The page really has no upcoming events.
-2. The URL is the wrong page. `leugardens.org/events/` is a landing page that links to a separate calendar page, so all four strategies returned 0 for it.
+2. The URL is the wrong page. An early test URL was a landing page that only linked to the real calendar, so all four strategies returned 0 for it. Open the URL and confirm it lists events itself.
 3. The page could not be read, but no error was raised. The hosted tool returned 0 events for Dr. Phillips, which blocks our fetchers.
 
 Open the page in a browser and check before trusting a zero.

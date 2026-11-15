@@ -38,7 +38,7 @@ Note that the app's current path gives the model a fetch tool. Moving to a no-to
 
 ## Operations and cost
 
-- **Bot blocking.** Some sites refuse automated fetches. One of eight test sources already does. Show a clear "couldn't read this page" status; do not try to evade the block.
+- **Bot blocking.** Some sites refuse automated fetches. One of seven test sources already does. Show a clear "couldn't read this page" status; do not try to evade the block.
 - **Dates and times** are expected to be the largest source of extraction errors: missing years, ambiguous time zones, "doors 7pm / show 8pm". Editing an event's date must be easy.
 - **Cost grows with users × URLs.** The two main savers are skipping pages whose content hasn't changed, and fetching a URL once when many users share it. Both need us to own the fetch.
 - **Duplicates.** The same event appears every day and across sources. Match on normalised title, date and venue.

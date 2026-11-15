@@ -10,9 +10,9 @@ Find out whether an AI model can read an events web page and pull out the events
 
 | Term | Meaning |
 |---|---|
-| **Source** | One web page we test. There are eight, listed in `poc/sources.json`. |
+| **Source** | One web page we test. There are seven, listed in `poc/sources.json`. |
 | **Strategy** | One way of getting the page's text to the model. There are four. |
-| **Run** | One source tried with one strategy. 8 sources × 4 strategies = 32 runs. |
+| **Run** | One source tried with one strategy. 7 sources × 4 strategies = 28 runs. |
 | **Smoke test** | A tiny first try (one source, one strategy) to confirm nothing is broken before starting the big run. |
 | **Probe** | A pass that downloads and measures the pages but calls no model, so it is free (`npm run poc -- --probe`). |
 | **Answer key** ("gold") | A list of the events that are really on a page, written by a person, used to score the results. None exist yet. |
@@ -34,7 +34,7 @@ Some sites add a machine-readable block to their page, mainly so Google can show
 </script>
 ```
 
-Our code finds those blocks and reads the JSON with ordinary code. No model is involved, so it is free, instant and exact when the data exists. None of the eight sites had it on its listing page, so this strategy found 0 events everywhere. It is a baseline, and a reminder that a model is only needed when a site doesn't publish its data this way.
+Our code finds those blocks and reads the JSON with ordinary code. No model is involved, so it is free, instant and exact when the data exists. None of the six sites we could read had it on its listing page, so this strategy found 0 events everywhere. It is a baseline, and a reminder that a model is only needed when a site doesn't publish its data this way.
 
 ### 2. `hosted-fetch`: Claude fetches the page itself
 
@@ -108,12 +108,14 @@ Every model call is forced to answer in the same JSON shape, defined in `src/lib
 | Command | Model calls | Roughly |
 |---|---|---|
 | `npm run poc -- --probe` | 0 | Under a minute, free |
-| `npm run poc -- --source leu-gardens --strategy http-text` | 1 | A few seconds, a few cents |
-| `npm run poc` (everything) | 22 | About 12 minutes, an estimated $4 to $5 at Opus 5.5 prices |
+| `npm run poc -- --source ucf --strategy http-text` | 1 | A few seconds, a few cents |
+| `npm run poc` (everything) | 19 | About 12 minutes, an estimated $4 at Opus 5.5 prices |
 
-Why the full run is slow: sources and strategies run one after another, and Claude Opus 5.5 always thinks before answering. A page with many events (The Plaza Live lists 54) takes about 100 seconds per strategy just to write the events out. Only 22 of the 32 runs call the model; the others are the free embedded-data check, or failed before reaching it.
+Why the full run is slow: sources and strategies run one after another, and Claude Opus 5.5 always thinks before answering. A page with many events (The Plaza Live lists 54) takes about 100 seconds per strategy just to write the events out. Only 19 of the 28 runs call the model; the others are the free embedded-data check, or failed before reaching it.
 
 **Start with a narrow run** (`--source` and `--strategy`) and move to the full run once the small one looks right.
+
+The first run used more sources than it needed to. See "Choosing test sources" in [mvp-extraction-poc.md](mvp-extraction-poc.md) for how to keep the set small and still cover every case.
 
 ## What the first run did and did not show
 
