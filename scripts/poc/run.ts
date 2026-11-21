@@ -12,10 +12,10 @@ import {
   type ExtractedEvent,
   type ExtractionUsage,
 } from "../../src/lib/extraction/claude";
-import { extractJsonLdEvents, fetchHtml, htmlToText, renderHtml, type Page } from "./html";
+import { fetchHtml, htmlToText, renderHtml, type Page } from "./html";
 import { score, type GoldFile, type Score } from "./score";
 
-const STRATEGIES = ["json-ld", "hosted-fetch", "http-text", "rendered-text"] as const;
+const STRATEGIES = ["hosted-fetch", "http-text", "rendered-text"] as const;
 type Strategy = (typeof STRATEGIES)[number];
 
 type TestSource = { id: string; name: string; url: string; notes?: string };
@@ -25,7 +25,7 @@ type Config = {
   sources: TestSource[];
 };
 
-type PageStats = { status: number; htmlBytes: number; textChars: number; truncated: boolean; jsonLdEvents: number };
+type PageStats = { status: number; htmlBytes: number; textChars: number; truncated: boolean };
 
 type Outcome = {
   source: string;
@@ -55,7 +55,6 @@ function pageStats(page: Page): PageStats & { text: string } {
     htmlBytes: Buffer.byteLength(page.html),
     textChars: text.length,
     truncated,
-    jsonLdEvents: extractJsonLdEvents(page.html, page.finalUrl).length,
     text,
   };
 }
@@ -71,9 +70,6 @@ async function runStrategy(source: TestSource, strategy: Strategy): Promise<Omit
   const page = strategy === "rendered-text" ? await renderHtml(source.url) : await fetchHtml(source.url);
   const { text, ...stats } = pageStats(page);
 
-  if (strategy === "json-ld") {
-    return { ...base, events: extractJsonLdEvents(page.html, page.finalUrl), page: stats };
-  }
   if (page.status >= 400) throw new Error(`Page answered HTTP ${page.status}`);
   if (text.length < 200) throw new Error(`Page has almost no text (${text.length} characters)`);
 
@@ -109,18 +105,18 @@ function summaryTable(outcomes: Outcome[]): string {
 }
 
 async function probe(sources: TestSource[]) {
-  console.log("Source | Fetch | Text chars | JSON-LD events | Rendered text chars | Rendered JSON-LD events");
-  console.log("--- | --- | --- | --- | --- | ---");
+  console.log("Source | Fetch | Text chars | Rendered text chars");
+  console.log("--- | --- | --- | ---");
   for (const source of sources) {
     const cells: string[] = [source.id];
     for (const load of [fetchHtml, renderHtml]) {
       try {
         const stats = pageStats(await load(source.url));
         if (load === fetchHtml) cells.push(`HTTP ${stats.status}`);
-        cells.push(String(stats.textChars), String(stats.jsonLdEvents));
+        cells.push(String(stats.textChars));
       } catch (error) {
         const message = error instanceof Error ? error.message.split("\n")[0] : String(error);
-        cells.push(...(load === fetchHtml ? ["failed", message, ""] : [message, ""]));
+        cells.push(...(load === fetchHtml ? ["failed", message] : [message]));
       }
     }
     console.log(cells.join(" | "));

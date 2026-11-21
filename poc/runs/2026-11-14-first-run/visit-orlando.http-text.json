@@ -1,0 +1,19 @@
+{
+  "source": "visit-orlando",
+  "strategy": "http-text",
+  "ok": true,
+  "events": [],
+  "usage": {
+    "inputTokens": 8603,
+    "outputTokens": 9,
+    "webFetches": 0
+  },
+  "model": "claude-opus-5-5",
+  "page": {
+    "status": 200,
+    "htmlBytes": 728382,
+    "textChars": 13366,
+    "truncated": false
+  },
+  "ms": 3079
+}

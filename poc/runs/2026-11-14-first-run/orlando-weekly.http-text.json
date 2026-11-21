@@ -1,0 +1,40 @@
+{
+  "source": "orlando-weekly",
+  "strategy": "http-text",
+  "ok": true,
+  "events": [
+    {
+      "title": "Orlando Beer Festival 2026",
+      "description": "Orlando Weekly's annual beer festival at Lake Eola Park. Tickets are limited.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Lake Eola Park",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://orlandoweeklytickets.com/events/187001635/orlando-beer-festival-2026?ref=pencilbar",
+      "imageUrl": "https://i0.wp.com/www.orlandoweekly.com/wp-content/uploads/2026/11/THINGS-TO-DO-OBF-JMRA7124.jpg?resize=800%2C600&ssl=1",
+      "tags": [
+        "Food & Drink",
+        "Outdoors"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 21126,
+    "outputTokens": 621,
+    "webFetches": 0
+  },
+  "model": "claude-opus-5-5",
+  "page": {
+    "status": 200,
+    "htmlBytes": 453888,
+    "textChars": 40677,
+    "truncated": false
+  },
+  "ms": 6944
+}

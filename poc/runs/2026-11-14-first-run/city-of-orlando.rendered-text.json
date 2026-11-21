@@ -1,0 +1,220 @@
+{
+  "source": "city-of-orlando",
+  "strategy": "rendered-text",
+  "ok": true,
+  "events": [
+    {
+      "title": "Call to Artists: Birds in Focus - District 3",
+      "description": "Orlando photographers are invited to submit images of birds captured within District 3 that reflect the district's distinctive natural character.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": null,
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Call-to-Artists-Birds-in-Focus-District-3",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Call to Artists: Painted Payphone Kiosks",
+      "description": "The City of Orlando is calling on local artists to transform three retired payphone kiosks into one-of-a-kind public artworks.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": null,
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Call-to-Artists-Painted-Payphone-Kiosks",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Points of Impact by Jefrë",
+      "description": "An exhibition examining the ways public art enters the life of a city through JEFRË's monumental works.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Orlando City Hall, Terrace Gallery",
+      "address": "400 South Orange Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Points-of-Impact-by-Jefrë",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "UNCF Orlando 5K Run/Walk for Education",
+      "description": "Join UNCF in a nationwide fundraiser for education.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Blue Jacket Park",
+      "address": "2501 General Rees Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32814",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/UNCF-Orlando-5K-RunWalk-for-Education-2026",
+      "imageUrl": null,
+      "tags": [
+        "Sports & Fitness",
+        "Charity & Causes"
+      ]
+    },
+    {
+      "title": "Quack Attack on Poverty 5k",
+      "description": "A unique, family-friendly fundraiser designed to support individuals and families in need.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Mayor Glenda Hood Park",
+      "address": "4990 New Broad Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32814",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Quack-Attack-on-Poverty-5k",
+      "imageUrl": null,
+      "tags": [
+        "Sports & Fitness",
+        "Charity & Causes",
+        "Family & Kids"
+      ]
+    },
+    {
+      "title": "Wall Street Plaza Rolling",
+      "description": "A night of live music, food and beverages at Wall Street Plaza.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Wall Street Plaza",
+      "address": "25 Wall Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Wall-Street-Rolling-2027",
+      "imageUrl": null,
+      "tags": [
+        "Music",
+        "Nightlife",
+        "Food & Drink"
+      ]
+    },
+    {
+      "title": "Orlando Yoga Fest",
+      "description": "A day of movement, mindfulness, learning, and positive community connection.",
+      "startAt": "2026-11-15T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Lake Eola Park",
+      "address": "512 East Washington Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Orlando-Yoga-Fest",
+      "imageUrl": null,
+      "tags": [
+        "Sports & Fitness",
+        "Community",
+        "Outdoors"
+      ]
+    },
+    {
+      "title": "Orlando Farmers Market",
+      "description": "Vendors, live entertainment, an outdoor dining area and themed Sundays promoting pet-friendly, family-friendly, food and arts in the park programs.",
+      "startAt": "2026-11-15T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Lake Eola Park",
+      "address": "Corner of East Central Boulevard and East Eola Drive",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Orlando-Farmers-Market",
+      "imageUrl": "https://www.orlando.gov/files/sharedassets/public/v/2/event-images/lakeeolafarmersmarket-min.jpg?dimension=smallthumbnail&w=180",
+      "tags": [
+        "Markets & Fairs",
+        "Food & Drink"
+      ]
+    },
+    {
+      "title": "Florida Coffee Festival",
+      "description": "A celebration of all things coffee, bringing together coffee lovers, industry professionals, artists, and vendors from across Florida to talk, taste, and teach coffee.",
+      "startAt": "2026-11-15T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Orlando Festival Park",
+      "address": "2911 East Robinson Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Florida-Coffee-Festival",
+      "imageUrl": null,
+      "tags": [
+        "Food & Drink",
+        "Markets & Fairs"
+      ]
+    },
+    {
+      "title": "Festival of Speed",
+      "description": "A showcase of more than 100 exotic and luxury vehicles, plus an artisan market featuring local vendors and music from a live DJ.",
+      "startAt": "2026-11-15T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Lake Nona Town Center",
+      "address": "6900 Tavistock Lakes Boulevard",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32827",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Festival-of-Speed",
+      "imageUrl": null,
+      "tags": [
+        "Community",
+        "Markets & Fairs"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 44089,
+    "outputTokens": 2679,
+    "webFetches": 0
+  },
+  "model": "claude-opus-5-5",
+  "page": {
+    "status": 200,
+    "htmlBytes": 295947,
+    "textChars": 91154,
+    "truncated": false
+  },
+  "ms": 26337
+}

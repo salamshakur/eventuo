@@ -1,0 +1,13 @@
+{
+  "source": "visit-orlando",
+  "strategy": "hosted-fetch",
+  "ok": true,
+  "events": [],
+  "usage": {
+    "inputTokens": 45473,
+    "outputTokens": 459,
+    "webFetches": 1
+  },
+  "model": "claude-opus-5-5",
+  "ms": 15297
+}

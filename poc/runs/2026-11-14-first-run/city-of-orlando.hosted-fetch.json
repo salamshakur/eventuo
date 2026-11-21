@@ -1,0 +1,210 @@
+{
+  "source": "city-of-orlando",
+  "strategy": "hosted-fetch",
+  "ok": true,
+  "events": [
+    {
+      "title": "Call to Artists: Birds in Focus - District 3",
+      "description": "Orlando photographers are invited to submit images of birds captured within District 3 that reflect the district's distinctive natural character.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": null,
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Call-to-Artists-Birds-in-Focus-District-3",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Call to Artists: Painted Payphone Kiosks",
+      "description": "The City of Orlando is calling on local artists to transform three retired payphone kiosks into one-of-a-kind public artworks.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": null,
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Call-to-Artists-Painted-Payphone-Kiosks",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Points of Impact by Jefrë",
+      "description": "Points of Impact examines the ways public art enters the life of a city, featuring JEFRË's monumental works created in response to communities, histories and environments.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Orlando City Hall, Terrace Gallery",
+      "address": "400 South Orange Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Points-of-Impact-by-Jefrë",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "UNCF Orlando 5K Run/Walk for Education",
+      "description": "Join UNCF in a nationwide fundraiser for education.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Blue Jacket Park",
+      "address": "2501 General Rees Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32814",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/UNCF-Orlando-5K-RunWalk-for-Education-2026",
+      "imageUrl": null,
+      "tags": [
+        "Sports & Fitness",
+        "Charity & Causes"
+      ]
+    },
+    {
+      "title": "Community Connections - Orange County Community Conference",
+      "description": "The annual Orange County Community Conference provides residents an opportunity to learn about innovative ways to improve neighborhoods.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Orange County Multicultural Center",
+      "address": "7149 West Colonial Drive",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32818",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Community-Connections-Orange-County-Community-Conference",
+      "imageUrl": null,
+      "tags": [
+        "Community"
+      ]
+    },
+    {
+      "title": "Quack Attack on Poverty 5k",
+      "description": "Quack Attack on Poverty 5k is a unique, family-friendly fundraiser designed to support individuals and families in need.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Mayor Glenda Hood Park",
+      "address": "4990 New Broad Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32814",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Quack-Attack-on-Poverty-5k",
+      "imageUrl": null,
+      "tags": [
+        "Sports & Fitness",
+        "Charity & Causes",
+        "Family & Kids"
+      ]
+    },
+    {
+      "title": "Embroidery Guild of America",
+      "description": "The Embroiderers' Guild of America fosters the art of needlework and associated arts; come share your interests and experiences with friends. Recurring, with 50 more dates.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Beardall Senior Center",
+      "address": "800 South Delaney Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Embroidery-Guild-of-America",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture",
+        "Community"
+      ]
+    },
+    {
+      "title": "Nature in November at Bill Frederick Park",
+      "description": "Enjoy a day filled with live music, hayrides, guided nature hikes and farm tours at Bill Frederick Park.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Bill Frederick Park",
+      "address": "3401 South Hiawassee Road",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32835",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Nature-in-November-at-Bill-Frederick-Park",
+      "imageUrl": null,
+      "tags": [
+        "Outdoors",
+        "Family & Kids",
+        "Community"
+      ]
+    },
+    {
+      "title": "Studio Art",
+      "description": "Come work on art projects under the supervision of an art instructor who teaches various styles of painting. Recurring, with 50 more dates.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Beardall Senior Center",
+      "address": "800 South Delaney Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Studio-Art",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Bid Whist at Claudia Allen",
+      "description": "Join fellow card enthusiasts for an afternoon of Bid Whist, friendly competition, laughter and potluck favorites. Recurring, with 50 more dates.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "L. Claudia Allen Senior Center",
+      "address": "1840 Mable Butler Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32805",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.orlando.gov/Events/Bid-Whist-at-Claudia-Allen",
+      "imageUrl": null,
+      "tags": [
+        "Community"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 33201,
+    "outputTokens": 2874,
+    "webFetches": 1
+  },
+  "model": "claude-opus-5-5",
+  "ms": 29607
+}

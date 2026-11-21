@@ -1,7 +1,6 @@
 // Getting a page and reducing it to something worth sending to a model.
 // Used only by the extraction proof of concept (docs/mvp-extraction-poc.md).
 import { NodeHtmlMarkdown } from "node-html-markdown";
-import type { ExtractedEvent } from "../../src/lib/extraction/claude";
 
 // An honest user agent: we want to learn which sites turn an unknown bot away.
 const USER_AGENT = "Mozilla/5.0 (compatible; EventuoBot/0.1; extraction proof of concept)";
@@ -57,98 +56,4 @@ export function htmlToText(html: string): { text: string; truncated: boolean } {
   return text.length > MAX_TEXT_CHARS
     ? { text: text.slice(0, MAX_TEXT_CHARS), truncated: true }
     : { text, truncated: false };
-}
-
-// ---- schema.org structured data (no model involved) ----
-
-type Json = Record<string, unknown>;
-
-const isObject = (value: unknown): value is Json => typeof value === "object" && value !== null && !Array.isArray(value);
-const asArray = (value: unknown): unknown[] => (Array.isArray(value) ? value : value == null ? [] : [value]);
-const asString = (value: unknown): string | null => (typeof value === "string" && value.trim() ? value.trim() : null);
-
-function asNumber(value: unknown): number | null {
-  const parsed = typeof value === "number" ? value : typeof value === "string" ? Number.parseFloat(value) : NaN;
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
-function isEventType(type: unknown): boolean {
-  return asArray(type).some((t) => typeof t === "string" && /Event$/.test(t));
-}
-
-// JSON-LD nests things in arrays and "@graph" lists; walk all of it.
-function collectEvents(node: unknown, found: Json[]): void {
-  if (Array.isArray(node)) {
-    for (const item of node) collectEvents(item, found);
-  } else if (isObject(node)) {
-    if (isEventType(node["@type"])) found.push(node);
-    collectEvents(node["@graph"], found);
-    collectEvents(node["itemListElement"], found);
-    collectEvents(node["item"], found);
-    collectEvents(node["subEvent"], found);
-  }
-}
-
-function absoluteUrl(value: unknown, baseUrl: string): string | null {
-  const raw = asString(isObject(value) ? value["url"] : Array.isArray(value) ? value[0] : value);
-  if (!raw) return null;
-  try {
-    return new URL(raw, baseUrl).toString();
-  } catch {
-    return null;
-  }
-}
-
-function toEvent(node: Json, baseUrl: string): ExtractedEvent | null {
-  const title = asString(node["name"]);
-  const startAt = asString(node["startDate"]);
-  if (!title || !startAt) return null;
-
-  const location = asArray(node["location"]).find(isObject);
-  const address = location ? location["address"] : null;
-  const prices = asArray(node["offers"])
-    .filter(isObject)
-    .flatMap((offer) => [offer["price"], offer["lowPrice"], offer["highPrice"]].map(asNumber))
-    .filter((price): price is number => price !== null);
-  const priceMin = prices.length ? Math.min(...prices) : null;
-  const priceMax = prices.length ? Math.max(...prices) : null;
-
-  return {
-    title,
-    description: asString(node["description"]),
-    startAt,
-    endAt: asString(node["endDate"]),
-    venueName: location ? asString(location["name"]) : asString(node["location"]),
-    address: isObject(address) ? asString(address["streetAddress"]) : asString(address),
-    city: isObject(address) ? asString(address["addressLocality"]) : null,
-    state: isObject(address) ? asString(address["addressRegion"]) : null,
-    zip: isObject(address) ? asString(address["postalCode"]) : null,
-    isFree: node["isAccessibleForFree"] === true || priceMax === 0,
-    priceMin,
-    priceMax,
-    url: absoluteUrl(node["url"], baseUrl),
-    imageUrl: absoluteUrl(node["image"], baseUrl),
-    tags: [],
-  };
-}
-
-export function extractJsonLdEvents(html: string, baseUrl: string): ExtractedEvent[] {
-  const found: Json[] = [];
-  const blocks = html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
-  for (const [, body] of blocks) {
-    try {
-      collectEvents(JSON.parse(body), found);
-    } catch {
-      // Malformed JSON-LD is common in the wild; skip the block.
-    }
-  }
-
-  const now = Date.now();
-  return found
-    .map((node) => toEvent(node, baseUrl))
-    .filter((event): event is ExtractedEvent => event !== null)
-    .filter((event) => {
-      const start = new Date(event.startAt).getTime();
-      return Number.isNaN(start) || start >= now - 24 * 60 * 60 * 1000;
-    });
 }

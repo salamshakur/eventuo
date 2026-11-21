@@ -1,0 +1,59 @@
+{
+  "source": "ucf",
+  "strategy": "rendered-text",
+  "ok": true,
+  "events": [
+    {
+      "title": "UCF Football vs. Arizona State",
+      "description": "UCF football continues Big 12 Conference play against Arizona State in the UCF Salutes Military Appreciation game, airing on ESPNU. New kickoff time is 5:30 p.m.",
+      "startAt": "2026-11-14T17:30:00-05:00",
+      "endAt": "2026-11-14T21:00:00-05:00",
+      "venueName": "Acrisure Bounce House (Football Stadium)",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://events.ucf.edu/event/4246480/ucf-football-vs-arizona-state/",
+      "imageUrl": null,
+      "tags": [
+        "Sports & Fitness"
+      ]
+    },
+    {
+      "title": "Blues for an Alabama Sky | Theatre UCF",
+      "description": "Set against the backdrop of African American culture in 1930s Harlem, Pearl Cleage's play follows the aspirations and hardships of five characters over one summer.",
+      "startAt": "2026-11-14T19:30:00-05:00",
+      "endAt": "2026-11-14T22:00:00-05:00",
+      "venueName": "Theatre UCF: Black Box: TH 6",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://events.ucf.edu/event/4151815/blues-for-an-alabama-sky-theatre-ucf/",
+      "imageUrl": null,
+      "tags": [
+        "Theatre",
+        "Arts & Culture"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 5603,
+    "outputTokens": 776,
+    "webFetches": 0
+  },
+  "model": "claude-opus-5-5",
+  "page": {
+    "status": 200,
+    "htmlBytes": 29519,
+    "textChars": 8424,
+    "truncated": false
+  },
+  "ms": 11975
+}

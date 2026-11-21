@@ -1,0 +1,211 @@
+{
+  "source": "downtown-orlando",
+  "strategy": "hosted-fetch",
+  "ok": true,
+  "events": [
+    {
+      "title": "By Heart and By Hand",
+      "description": "By Heart and By Hand celebrates artistry, heritage and community. It shows work by Black craft artists from across Central Florida.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Orange County Regional History Center",
+      "address": "65 E Central Blvd",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/By-Heart-and-By-Hand",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture",
+        "Community"
+      ]
+    },
+    {
+      "title": "Vans Warped Tour",
+      "description": "Vans Warped Tour returns to Downtown Orlando for 2026. The listing shows one more date.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Camping World Stadium",
+      "address": "1 Citrus Bowl Place",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32805",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Vans-Warped-Tour-2026",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Doja Cat",
+      "description": "Doja Cat, an American rapper, singer, songwriter and record producer, is coming to the Kia Center.",
+      "startAt": "2026-11-14",
+      "endAt": null,
+      "venueName": "Kia Center",
+      "address": "400 West Church Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32805",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Doja-Cat",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Children's Tumor Foundation NF Walk",
+      "description": "A walk to raise support for faster NF research and treatments for the millions of people living with NF.",
+      "startAt": "2026-11-15",
+      "endAt": null,
+      "venueName": "Lake Eola Northwest Lawn",
+      "address": "195 N Rosalind Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Childrens-Tumor-Foundation-NF-Walk",
+      "imageUrl": null,
+      "tags": [
+        "Charity & Causes",
+        "Sports & Fitness",
+        "Community"
+      ]
+    },
+    {
+      "title": "Orlando Farmers Market",
+      "description": "A well-known Central Florida market with fruits and vegetables, homemade breads, local food and artwork. The listing shows 6 more dates.",
+      "startAt": "2026-11-15",
+      "endAt": null,
+      "venueName": "Lake Eola Park",
+      "address": "N Eola Dr & E Central Blvd",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Orlando-Farmers-Market-25-November",
+      "imageUrl": null,
+      "tags": [
+        "Markets & Fairs",
+        "Food & Drink"
+      ]
+    },
+    {
+      "title": "Yin Yoga Training and Certification",
+      "description": "Devotion Yoga and Shanti One Yoga are hosting an intensive Yin Yoga Certification and Weekend Immersion on Nov 14 and 15.",
+      "startAt": "2026-11-15",
+      "endAt": null,
+      "venueName": null,
+      "address": "426 E Central Blvd",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Yin-Yoga-Training-and-Certification",
+      "imageUrl": null,
+      "tags": [
+        "Sports & Fitness"
+      ]
+    },
+    {
+      "title": "Olivia Rodrigo",
+      "description": "Olivia Rodrigo brings The Unraveled Tour to the Kia Center on November 15 and 16, with special guest Devon Again.",
+      "startAt": "2026-11-15",
+      "endAt": null,
+      "venueName": "Kia Center",
+      "address": "400 West Church Street",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32805",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Olivia-Rodrigo",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Jaclyn E",
+      "description": "A free DTOLive performance by Jaclyn E at N Parramore. It is part of a series of more than 800 free arts and cultural events.",
+      "startAt": "2026-11-17T11:30:00-05:00",
+      "endAt": "2026-11-17T13:30:00-05:00",
+      "venueName": "N Parramore",
+      "address": "437 N. Terry Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": true,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Jaclyn-E-1117",
+      "imageUrl": null,
+      "tags": [
+        "Music",
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Theo Moon",
+      "description": "A free DTOLive performance by Theo Moon at City Hall. It is part of a series of more than 800 free arts and cultural events.",
+      "startAt": "2026-11-17T11:30:00-05:00",
+      "endAt": "2026-11-17T13:30:00-05:00",
+      "venueName": "City Hall",
+      "address": "400 S Orange Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": true,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Theo-Moon-1117",
+      "imageUrl": null,
+      "tags": [
+        "Music",
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Thomas Watkins",
+      "description": "A free DTOLive performance by Thomas Watkins at Duncan Park. It is part of a series of more than 800 free arts and cultural events.",
+      "startAt": "2026-11-17T11:30:00-05:00",
+      "endAt": "2026-11-17T13:30:00-05:00",
+      "venueName": "Duncan Park",
+      "address": "S Orange Ave and E Jackson St",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32801",
+      "isFree": true,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.downtownorlando.com/Fun/Events/Thomas-Watkins-1117",
+      "imageUrl": null,
+      "tags": [
+        "Music",
+        "Arts & Culture"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 34294,
+    "outputTokens": 2806,
+    "webFetches": 1
+  },
+  "model": "claude-opus-5-5",
+  "ms": 30726
+}

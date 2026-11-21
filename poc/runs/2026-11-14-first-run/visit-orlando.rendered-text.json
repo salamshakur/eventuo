@@ -1,0 +1,120 @@
+{
+  "source": "visit-orlando",
+  "strategy": "rendered-text",
+  "ok": true,
+  "events": [
+    {
+      "title": "Avery Anna",
+      "description": "Concert at House of Blues, one day only.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "House of Blues",
+      "address": null,
+      "city": "Lake Buena Vista",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.visitorlando.com/event/avery-anna/35442/",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Blues for an Alabama Sky",
+      "description": "Theatre UCF production, recurring weekly on Sunday, Wednesday, Thursday, Friday and Saturday until November 22, 2026.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Theatre UCF BlackBox",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.visitorlando.com/event/blues-for-an-alabama-sky/36215/",
+      "imageUrl": null,
+      "tags": [
+        "Theatre",
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Bryant Myers",
+      "description": "Concert at The Vanguard, one day only.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Vanguard",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.visitorlando.com/event/bryant-myers/36174/",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Craft Beer & Blues Festival",
+      "description": "One-day festival of craft beer and blues music at Lake Concord Park.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Lake Concord Park",
+      "address": null,
+      "city": "Casselberry",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.visitorlando.com/event/craft-beer-%26-blues-festival/36407/",
+      "imageUrl": null,
+      "tags": [
+        "Music",
+        "Food & Drink",
+        "Markets & Fairs"
+      ]
+    },
+    {
+      "title": "Dancing for Diabetes",
+      "description": "One-day dance performance at the Dr. Phillips Center's Steinmetz Hall.",
+      "startAt": "2026-11-14T00:00:00-05:00",
+      "endAt": null,
+      "venueName": "Dr. Phillips Center for the Performing Arts - Steinmetz Hall",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.visitorlando.com/event/dancing-for-diabetes/36094/",
+      "imageUrl": null,
+      "tags": [
+        "Theatre",
+        "Charity & Causes",
+        "Arts & Culture"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 12835,
+    "outputTokens": 1586,
+    "webFetches": 0
+  },
+  "model": "claude-opus-5-5",
+  "page": {
+    "status": 200,
+    "htmlBytes": 767765,
+    "textChars": 22894,
+    "truncated": false
+  },
+  "ms": 21680
+}

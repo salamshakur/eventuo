@@ -1,0 +1,1032 @@
+{
+  "source": "plaza-live",
+  "strategy": "http-text",
+  "ok": true,
+  "events": [
+    {
+      "title": "LOS PARCERITOS USA",
+      "description": "Los Parceritos USA live at The Plaza Live.",
+      "startAt": "2026-11-14T20:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/frederick-los-parceritos-usa-tour-27-aug",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ac683f735268d12392332c8_2160x1080_Assets_%25283%2529.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "John Cusack",
+      "description": "An evening with John Cusack at The Plaza Live.",
+      "startAt": "2026-11-19T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/an-evening-with-john-cusack-19-nov",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a2825c5d4aa57ca21188ddf_open-uri20260609-625-mujf4m.jpeg",
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Matt Maeson",
+      "description": "Matt Maeson in concert at The Plaza Live.",
+      "startAt": "2026-11-21T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/matt-maeson-21-nov",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aa958c272a32c5398a30267_open-uri20260915-657-zx9rk3.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "AJ McLean",
+      "description": "AJ McLean live at The Plaza Live.",
+      "startAt": "2026-11-22T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/aj-mclean-22-nov",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a554874d11af7f93be3208c_open-uri20260713-3604-248y23.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Trippie Redd",
+      "description": "Trippie Redd in concert at The Plaza Live.",
+      "startAt": "2026-11-25T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/trippie-redd-25-nov",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ab400e4f6b8ef764fd4fee7_open-uri20260923-642-dwl27v.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Alex Jean",
+      "description": "Alex Jean live at The Plaza Live.",
+      "startAt": "2026-11-27T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/alex-jean-27-nov",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aba7c45e667b92ba2a92bad_open-uri20260928-636-kiumeo.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Hollywood Holidays Gala by Rebuilt Village",
+      "description": "Hollywood-themed holiday gala presented by Rebuilt Village.",
+      "startAt": "2026-11-28T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/hollywood-holidays-gala-by-rebuilt-village-28-nov",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6acf89b89461fb95539effbe_Rebuilt_Village_Hollywood_Holidays_1200_x_630_%25282%2529.jpeg",
+      "tags": [
+        "Charity & Causes",
+        "Community"
+      ]
+    },
+    {
+      "title": "KrampusFest 2026",
+      "description": "KrampusFest 2026 holiday celebration at The Plaza Live.",
+      "startAt": "2026-12-06T13:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/krampusfest-2026-06-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ae3c310215c0af3eca0ade8_KF26_PlazaTicketBuildAsset_%25281%2529.jpeg",
+      "tags": [
+        "Community",
+        "Markets & Fairs"
+      ]
+    },
+    {
+      "title": "JUNHEE",
+      "description": "K-pop artist JUNHEE live at The Plaza Live.",
+      "startAt": "2026-12-09T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/junhee-k-pop-09-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ae8fd599b5e69424bcbe6c9_JUNL_%25282160_x_1080_px%2529.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Shaun Cassidy",
+      "description": "Shaun Cassidy in concert at The Plaza Live.",
+      "startAt": "2026-12-09T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/shaun-cassidy-09-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a5faef3258a6a5b8505a1e5_open-uri20260721-656-pd9qet.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Tommy Emmanuel",
+      "description": "Guitarist Tommy Emmanuel live at The Plaza Live.",
+      "startAt": "2026-12-11T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/tommy-emmanuel-cgp-11-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/69fa2b74aefc4bfebd9642ea_open-uri20260505-640-3lx2li.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Mojo Brookzz",
+      "description": "Mojo Brookzz early show at The Plaza Live.",
+      "startAt": "2026-12-12T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/mojo-brookzz-12-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a01f853c7b06957442b7804_open-uri20260511-640-rx3dod.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Mojo Brookzz",
+      "description": "Mojo Brookzz late show at The Plaza Live.",
+      "startAt": "2026-12-12T21:45:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/mojo-brookzz-12-dec-61050",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a01f853c7b06957442b7804_open-uri20260511-640-rx3dod.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "American Football",
+      "description": "American Football in concert at The Plaza Live.",
+      "startAt": "2026-12-13T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/american-football-13-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a55499f3360e25b96e8e048_cropped-event-image.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Gay on a Slay 2026",
+      "description": "Gay on a Slay 2026 holiday show at The Plaza Live.",
+      "startAt": "2026-12-19T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/gay-on-a-slay-2026-19-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6abbc47a57dc87e59068b5fa_GOAS_%25282160_x_1080%2529.jpeg",
+      "tags": [
+        "Theatre",
+        "Nightlife"
+      ]
+    },
+    {
+      "title": "Gay on a Slay 2026",
+      "description": "Gay on a Slay 2026 holiday matinee at The Plaza Live.",
+      "startAt": "2026-12-20T16:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/gay-on-a-slay-2026-copy-20-dec",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6abbc47a57dc87e59068b5fa_GOAS_%25282160_x_1080%2529.jpeg",
+      "tags": [
+        "Theatre",
+        "Nightlife"
+      ]
+    },
+    {
+      "title": "Danny Gokey",
+      "description": "Danny Gokey in concert at The Plaza Live.",
+      "startAt": "2027-01-08T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/danny-gokey-08-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ac3b6c3750e5aba3844aeea_open-uri20261005-641-jm6ykt.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Paula Poundstone",
+      "description": "Comedian Paula Poundstone live at The Plaza Live.",
+      "startAt": "2027-01-09T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/paula-poundstone-09-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a4d0fc39a3cab17cefbd80c_open-uri20260707-673-itzvv2.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Judy Collins",
+      "description": "Judy Collins' Sweet Judy Blue Eyes farewell tour at The Plaza Live.",
+      "startAt": "2027-01-14T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/judy-collins-sweet-judy-blue-eyes-farewell-14-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/69f0c6c42fdfd413d8c55f11_open-uri20260428-631-59jwnx.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Felipe Esparza",
+      "description": "Comedian Felipe Esparza live at The Plaza Live.",
+      "startAt": "2027-01-15T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/felipe-esparza-15-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6adfe98ab5613c0b0b099605__Primary__Press_2_Felipe_Spray_Paint_credit__Rafael_Cardenas.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Nacho Redondo: Terapia de Grupo",
+      "description": "Nacho Redondo's comedy show Terapia de Grupo at The Plaza Live.",
+      "startAt": "2027-01-16T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/nacho-redondo-terapia-de-grupo-16-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a7619aae6220b4cc28606ab_2160x1080_Assets_%25282%2529.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Gillian Welch & David Rawlings",
+      "description": "Gillian Welch & David Rawlings in concert at The Plaza Live.",
+      "startAt": "2027-01-17T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/gillian-welch-david-rawlings-17-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ace42c456f8626e5604a257_open-uri20261013-652-8hscfp.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Blippi",
+      "description": "Be Like Blippi family show at The Plaza Live.",
+      "startAt": "2027-01-21T18:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/be-like-blippi-21-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aaaaa44ae79ada2944d0d9d_open-uri20260916-637-wjbwtx.jpeg",
+      "tags": [
+        "Family & Kids"
+      ]
+    },
+    {
+      "title": "Chris Fleming",
+      "description": "Comedian Chris Fleming live at The Plaza Live.",
+      "startAt": "2027-01-22T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/chris-fleming-22-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/69612605d64206283194060f_open-uri20251216-11382-pggerc.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "The Sixties Show",
+      "description": "The Sixties Show at The Plaza Live.",
+      "startAt": "2027-01-23T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/the-sixties-show-23-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ab293533ff003814fb34fa1_open-uri20260922-661-hu5702.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Young & Strange: Delusionists",
+      "description": "Young & Strange: Delusionists at The Plaza Live.",
+      "startAt": "2027-01-29T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/young-strange-delusionists-29-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aa01e43cde17863768fa113_open-uri20260908-642-69d99n.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Rumours ATL",
+      "description": "Rumours ATL Fleetwood Mac tribute at The Plaza Live.",
+      "startAt": "2027-01-30T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/rumours-atl-30-jan",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ab3e5f41d4a75f083f3e73e_open-uri20260923-634-exmro3.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Demola",
+      "description": "Demola live at The Plaza Live.",
+      "startAt": "2027-01-31T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/demola-live-31-jan-bdfae",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ac659c5c29a25656e8f1e02_open-uri20261007-655-q5p2x2.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Lyle Lovett",
+      "description": "Lyle Lovett with Hayes Carll at The Plaza Live.",
+      "startAt": "2027-02-04T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/lyle-lovett-and-hayes-carll-04-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6af348e4cfee0209fb6f359c_open-uri20261110-662-w4tgsk.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Grits & Eggs Podcast",
+      "description": "Grits & Eggs Podcast live at The Plaza Live.",
+      "startAt": "2027-02-05T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/grits-eggs-podcast-05-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a959243dae884ad7c69d465_open-uri20260831-637-uresk8.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Howie Mandel",
+      "description": "Howie Mandel live at The Plaza Live.",
+      "startAt": "2027-02-06T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/howie-mandel-06-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a959243677cc64555e9e1e5_open-uri20260831-644-ayrmhu.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Jordan Jensen",
+      "description": "Comedian Jordan Jensen live at The Plaza Live.",
+      "startAt": "2027-02-07T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/jordan-jensen-07-feb-792812",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6af22af9e9d5b527ae6ef32e_jordan-jensen_05-07-26_19_69fcb94a38123.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "April Wine",
+      "description": "April Wine in concert at The Plaza Live.",
+      "startAt": "2027-02-12T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/april-wine-12-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aa958c21e1fc57e721fe34c_open-uri20260915-658-5kgypk.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Night Ranger",
+      "description": "Night Ranger in concert at The Plaza Live.",
+      "startAt": "2027-02-13T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/night-ranger-13-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aa01e43ee2ac33a6dd49d4b_open-uri20260908-642-bso6ye.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Pepper",
+      "description": "Pepper in concert at The Plaza Live.",
+      "startAt": "2027-02-17T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/pepper-17-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ae8caf407365cc30657d141_open-uri20261102-644-j9gko6.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "The Outlaws",
+      "description": "The Outlaws in concert at The Plaza Live.",
+      "startAt": "2027-02-18T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/the-outlaws-18-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ae8aed260b463a80b248c59_open-uri20261102-641-7nh148.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Braxton Keith",
+      "description": "Braxton Keith in concert at The Plaza Live.",
+      "startAt": "2027-02-19T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/braxton-keith-19-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ab14fd293f813267cb7b4df_open-uri20260921-645-xtblxj.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Kreyol Comedy Night",
+      "description": "Kreyol Comedy Night, part of the Haitian American Comedy Fest.",
+      "startAt": "2027-02-19T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/comedy-playground-open-mic-19-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ac7d1f04fc51dd0a29d356b_HACF-2160-x-1080-px-.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "For the Culture",
+      "description": "For the Culture, part of the Haitian American Comedy Fest.",
+      "startAt": "2027-02-20T18:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/haitian-american-comedy-fest-20-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ac7d1f04fc51dd0a29d356b_HACF-2160-x-1080-px-.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "She Got Jokes: Ladies Night",
+      "description": "She Got Jokes: Ladies Night, part of the Haitian American Comedy Fest.",
+      "startAt": "2027-02-21T17:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/haitian-american-comedy-fest-she-got-jokes-ladies-night-21-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ac7d1f04fc51dd0a29d356b_HACF-2160-x-1080-px-.jpeg",
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Dinosaur Jr.",
+      "description": "Dinosaur Jr. in concert at The Plaza Live.",
+      "startAt": "2027-02-23T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/dinosaur-jr-23-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6a91b9e38d438e9a6e7ec92d_open-uri20260828-646-ez297q.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Robert Cray",
+      "description": "Robert Cray in concert at The Plaza Live.",
+      "startAt": "2027-02-24T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/robert-cray-24-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6af33ad7e92203dfcc179a8d_open-uri20261110-657-hwysma.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Little Big",
+      "description": "Little Big in concert at The Plaza Live.",
+      "startAt": "2027-02-28T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/little-big-28-feb",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ae8c5175e537ef4c9d41ea8_2160x1080_Assets_%25282%2529.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Lucinda Williams and Her Band",
+      "description": "Lucinda Williams and Her Band in concert at The Plaza Live.",
+      "startAt": "2027-03-03T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/lucinda-williams-03-mar",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6af33ad44a02e08a3e66ed3d_open-uri20261110-647-290h5s.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Blameless: The Tour with Jackie Hill Perry",
+      "description": "Blameless: The Tour with Jackie Hill Perry at The Plaza Live.",
+      "startAt": "2027-03-06T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/blameless-the-tour-with-jackie-hill-perry-06-mar",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6af1e6fe18ec0562abeba788_2160x1080_Assets_%252810%2529.jpeg",
+      "tags": [
+        "Community"
+      ]
+    },
+    {
+      "title": "Get The Led Out",
+      "description": "Get The Led Out Led Zeppelin tribute at The Plaza Live.",
+      "startAt": "2027-03-10T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/get-the-led-out-10-mar",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/696126058f3ec4e5ac53c6fb_open-uri20251216-11382-vo8bny.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Public Image LTD",
+      "description": "Public Image Ltd in concert at The Plaza Live.",
+      "startAt": "2027-03-12T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/public-image-ltd-12-mar",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/69b983e3c56aa495cbcac38e_open-uri20260317-638-rp5mki.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Todd Rundgren",
+      "description": "Todd Rundgren in concert at The Plaza Live.",
+      "startAt": "2027-03-20T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/todd-rundgren-20-mar",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6af33ad3f39f56ee2272b240_open-uri20261110-645-w9wbjv.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Ricky Montgomery",
+      "description": "Ricky Montgomery in concert at The Plaza Live.",
+      "startAt": "2027-04-09T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/ricky-montgomery-09-apr",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aecbf75570a710c357c15ae_open-uri20261105-643-w9c857.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Brian Culbertson",
+      "description": "Brian Culbertson in concert at The Plaza Live.",
+      "startAt": "2027-04-22T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/brian-culbertson-22-apr",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ad62bc311191ab479629138_open-uri20261019-656-4ei4zb.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Terminator 2 Judgment Day Live in Concert",
+      "description": "Terminator 2: Judgment Day screened with live musical score.",
+      "startAt": "2027-04-24T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/terminator-2-judgment-day-live-in-concert-24-apr",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6ac3b6c3959e9ee678317736_open-uri20261005-649-jd2lai.jpeg",
+      "tags": [
+        "Music",
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Steam Powered Giraffe",
+      "description": "Steam Powered Giraffe in concert at The Plaza Live.",
+      "startAt": "2027-05-01T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/steam-powered-giraffe-01-may",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6aeb51d5145495f0f34001e6_open-uri20261104-643-k5rw3a.jpeg",
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "John Michael Howell",
+      "description": "John Michael Howell in concert at The Plaza Live.",
+      "startAt": "2027-05-04T19:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": null,
+      "city": "Orlando",
+      "state": "FL",
+      "zip": null,
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/john-michael-howell-04-may",
+      "imageUrl": "https://cdn.prod.website-files.com/6808fef90bebfe2b481ba984/6af48c54e04ab6796a381a2c_open-uri20261111-656-58g337.jpeg",
+      "tags": [
+        "Music"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 35048,
+    "outputTokens": 15091,
+    "webFetches": 0
+  },
+  "model": "claude-opus-5-5",
+  "page": {
+    "status": 200,
+    "htmlBytes": 231172,
+    "textChars": 64385,
+    "truncated": false
+  },
+  "ms": 100571
+}

@@ -9,7 +9,6 @@ An AI-powered personal events calendar ("tell us where to look, and your calenda
 - [docs/product.md](docs/product.md) — the target product, its features (from the design mockup), and a table of how far today's code is from it.
 - [docs/mvp-extraction-poc.md](docs/mvp-extraction-poc.md) — **the current priority.** Prove that a model can extract events from arbitrary pages (static and JavaScript-rendered) without per-site scrapers. Method, how to run, results so far.
 - [docs/how-the-test-works.md](docs/how-the-test-works.md) — plain-language guide to the four strategies, the exact prompts, vocabulary (source, strategy, run, probe, smoke test), and the size and cost of a run. **Tell the user the number of model calls and the estimated cost before running `npm run poc` in full.**
-- [docs/troubleshooting.md](docs/troubleshooting.md) — the API-key 401 and how to check a key, commit signing through 1Password, blocked sites, what a zero-event result can mean.
 - [docs/research/how-llms-read-the-web.md](docs/research/how-llms-read-the-web.md) — how provider fetch tools work, and papers.
 - [docs/deferred-concerns.md](docs/deferred-concerns.md) — security, prompt injection, legal, cost. Parked on purpose until the proof of concept has an answer; don't start on them unasked.
 - [docs/blog/outline.md](docs/blog/outline.md) — the planned write-up. Every claim in it must trace to a saved run.
@@ -51,7 +50,7 @@ Next.js 16 (App Router, TypeScript), Tailwind v4 + shadcn/ui (built on Base UI, 
 - `src/lib/events/` — `query.ts` (filtering via URL params `q`, `tags`, `sourceIds`, `free`) and `groupByDate.ts`.
 - `src/components/timeline/` — `TimelineBrowse` (IntersectionObserver scroll-spy), `TimelineRail`, `DateChipStrip`, `DaySection`. Event detail is a full page plus an intercepted modal (`src/app/@modal`).
 - `src/lib/extraction/claude.ts` + `prompt.ts` — the Claude calls and the editable prompts. Two paths share one schema and one set of rules: `extractWithHostedFetch` (Claude fetches the page with the hosted `web_fetch` tool; this is what sync uses via `extractEvents`) and `extractFromPageText` (we pass page text in; no tools).
-- `scripts/poc/` — the extraction proof of concept: `run.ts` (runner, `npm run poc`), `html.ts` (fetch, headless-Chrome render through `playwright-core`, HTML → Markdown, JSON-LD parsing), `score.ts` (matching against answer keys). Test pages are in `poc/sources.json`, hand-made answer keys in `poc/gold/`, run outputs in `poc/results/` (gitignored).
+- `scripts/poc/` — the extraction proof of concept: `run.ts` (runner, `npm run poc`), `html.ts` (fetch, headless-Chrome render through `playwright-core`, HTML → Markdown), `score.ts` (matching against answer keys). Test pages are in `poc/sources.json`, hand-made answer keys in `poc/gold/`, scratch run outputs in `poc/results/` (gitignored), and the committed first full run in `poc/runs/2026-11-14-first-run/`.
 - `src/lib/sync/runSync.ts`, `scheduler.ts`; `src/instrumentation.ts` starts the scheduler.
 - `src/proxy.ts` — guards `/admin` and `/api/admin` (Next 16 renamed `middleware` to `proxy`; the export is `proxy`).
 - `scripts/print-claude-request.ts` — prints the exact request the app sends to Claude, for pasting into Postman.

@@ -1,0 +1,1045 @@
+{
+  "source": "plaza-live",
+  "strategy": "hosted-fetch",
+  "ok": true,
+  "events": [
+    {
+      "title": "LOS PARCERITOS USA",
+      "description": null,
+      "startAt": "2026-11-14T20:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/frederick-los-parceritos-usa-tour-27-aug",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "John Cusack",
+      "description": null,
+      "startAt": "2026-11-19T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/an-evening-with-john-cusack-19-nov",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Matt Maeson",
+      "description": null,
+      "startAt": "2026-11-21T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/matt-maeson-21-nov",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "AJ McLean",
+      "description": null,
+      "startAt": "2026-11-22T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/aj-mclean-22-nov",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Trippie Redd",
+      "description": null,
+      "startAt": "2026-11-25T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/trippie-redd-25-nov",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Alex Jean",
+      "description": null,
+      "startAt": "2026-11-27T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/alex-jean-27-nov",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Hollywood Holidays Gala by Rebuilt Village",
+      "description": null,
+      "startAt": "2026-11-28T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/hollywood-holidays-gala-by-rebuilt-village-28-nov",
+      "imageUrl": null,
+      "tags": [
+        "Charity & Causes",
+        "Community"
+      ]
+    },
+    {
+      "title": "KrampusFest 2026",
+      "description": null,
+      "startAt": "2026-12-06T13:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/krampusfest-2026-06-dec",
+      "imageUrl": null,
+      "tags": [
+        "Arts & Culture",
+        "Community"
+      ]
+    },
+    {
+      "title": "JUNHEE",
+      "description": null,
+      "startAt": "2026-12-09T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/junhee-k-pop-09-dec",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Shaun Cassidy",
+      "description": null,
+      "startAt": "2026-12-09T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/shaun-cassidy-09-dec",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Tommy Emmanuel",
+      "description": null,
+      "startAt": "2026-12-11T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/tommy-emmanuel-cgp-11-dec",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Mojo Brookzz",
+      "description": null,
+      "startAt": "2026-12-12T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/mojo-brookzz-12-dec",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Mojo Brookzz",
+      "description": null,
+      "startAt": "2026-12-12T21:45:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/mojo-brookzz-12-dec-61050",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "American Football",
+      "description": null,
+      "startAt": "2026-12-13T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/american-football-13-dec",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Gay on a Slay 2026",
+      "description": null,
+      "startAt": "2026-12-19T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/gay-on-a-slay-2026-19-dec",
+      "imageUrl": null,
+      "tags": [
+        "Theatre",
+        "Nightlife"
+      ]
+    },
+    {
+      "title": "Gay on a Slay 2026",
+      "description": null,
+      "startAt": "2026-12-20T16:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/gay-on-a-slay-2026-copy-20-dec",
+      "imageUrl": null,
+      "tags": [
+        "Theatre",
+        "Nightlife"
+      ]
+    },
+    {
+      "title": "Danny Gokey",
+      "description": null,
+      "startAt": "2027-01-08T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/danny-gokey-08-jan",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Paula Poundstone",
+      "description": null,
+      "startAt": "2027-01-09T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/paula-poundstone-09-jan",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Judy Collins",
+      "description": null,
+      "startAt": "2027-01-14T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/judy-collins-sweet-judy-blue-eyes-farewell-14-jan",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Felipe Esparza",
+      "description": null,
+      "startAt": "2027-01-15T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/felipe-esparza-15-jan",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Nacho Redondo: Terapia de Grupo",
+      "description": null,
+      "startAt": "2027-01-16T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/nacho-redondo-terapia-de-grupo-16-jan",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Gillian Welch & David Rawlings",
+      "description": null,
+      "startAt": "2027-01-17T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/gillian-welch-david-rawlings-17-jan",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Blippi",
+      "description": null,
+      "startAt": "2027-01-21T18:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/be-like-blippi-21-jan",
+      "imageUrl": null,
+      "tags": [
+        "Family & Kids"
+      ]
+    },
+    {
+      "title": "Chris Fleming",
+      "description": null,
+      "startAt": "2027-01-22T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/chris-fleming-22-jan",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "The Sixties Show",
+      "description": null,
+      "startAt": "2027-01-23T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/the-sixties-show-23-jan",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Young & Strange: Delusionists",
+      "description": null,
+      "startAt": "2027-01-29T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/young-strange-delusionists-29-jan",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Rumours ATL",
+      "description": null,
+      "startAt": "2027-01-30T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/rumours-atl-30-jan",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Demola",
+      "description": null,
+      "startAt": "2027-01-31T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/demola-live-31-jan-bdfae",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Lyle Lovett",
+      "description": null,
+      "startAt": "2027-02-04T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/lyle-lovett-and-hayes-carll-04-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Grits & Eggs Podcast",
+      "description": null,
+      "startAt": "2027-02-05T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/grits-eggs-podcast-05-feb",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Howie Mandel",
+      "description": null,
+      "startAt": "2027-02-06T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/howie-mandel-06-feb",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Jordan Jensen",
+      "description": null,
+      "startAt": "2027-02-07T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/jordan-jensen-07-feb-792812",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "April Wine",
+      "description": null,
+      "startAt": "2027-02-12T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/april-wine-12-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Night Ranger",
+      "description": null,
+      "startAt": "2027-02-13T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/night-ranger-13-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Pepper",
+      "description": null,
+      "startAt": "2027-02-17T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/pepper-17-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "The Outlaws",
+      "description": null,
+      "startAt": "2027-02-18T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/the-outlaws-18-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Braxton Keith",
+      "description": null,
+      "startAt": "2027-02-19T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/braxton-keith-19-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Kreyol Comedy Night",
+      "description": null,
+      "startAt": "2027-02-19T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/comedy-playground-open-mic-19-feb",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "For the Culture",
+      "description": null,
+      "startAt": "2027-02-20T18:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/haitian-american-comedy-fest-20-feb",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "She Got Jokes: Ladies Night",
+      "description": null,
+      "startAt": "2027-02-21T17:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/haitian-american-comedy-fest-she-got-jokes-ladies-night-21-feb",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    },
+    {
+      "title": "Dinosaur Jr.",
+      "description": null,
+      "startAt": "2027-02-23T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/dinosaur-jr-23-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Robert Cray",
+      "description": null,
+      "startAt": "2027-02-24T19:30:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/robert-cray-24-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Little Big",
+      "description": null,
+      "startAt": "2027-02-28T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/little-big-28-feb",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Lucinda Williams and Her Band",
+      "description": null,
+      "startAt": "2027-03-03T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/lucinda-williams-03-mar",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Blameless: The Tour with Jackie Hill Perry",
+      "description": null,
+      "startAt": "2027-03-06T19:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/blameless-the-tour-with-jackie-hill-perry-06-mar",
+      "imageUrl": null,
+      "tags": [
+        "Community"
+      ]
+    },
+    {
+      "title": "Get The Led Out",
+      "description": null,
+      "startAt": "2027-03-10T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/get-the-led-out-10-mar",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Public Image LTD",
+      "description": null,
+      "startAt": "2027-03-12T20:00:00-05:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/public-image-ltd-12-mar",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Todd Rundgren",
+      "description": null,
+      "startAt": "2027-03-20T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/todd-rundgren-20-mar",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Ricky Montgomery",
+      "description": null,
+      "startAt": "2027-04-09T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/ricky-montgomery-09-apr",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Brian Culbertson",
+      "description": null,
+      "startAt": "2027-04-22T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/brian-culbertson-22-apr",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Terminator 2 Judgment Day Live in Concert",
+      "description": null,
+      "startAt": "2027-04-24T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/terminator-2-judgment-day-live-in-concert-24-apr",
+      "imageUrl": null,
+      "tags": [
+        "Music",
+        "Arts & Culture"
+      ]
+    },
+    {
+      "title": "Steam Powered Giraffe",
+      "description": null,
+      "startAt": "2027-05-01T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/steam-powered-giraffe-01-may",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "John Michael Howell",
+      "description": null,
+      "startAt": "2027-05-04T19:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/john-michael-howell-04-may",
+      "imageUrl": null,
+      "tags": [
+        "Music"
+      ]
+    },
+    {
+      "title": "Hyprov",
+      "description": null,
+      "startAt": "2027-10-15T20:00:00-04:00",
+      "endAt": null,
+      "venueName": "The Plaza Live",
+      "address": "425 N Bumby Ave",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32803",
+      "isFree": false,
+      "priceMin": null,
+      "priceMax": null,
+      "url": "https://www.plazaliveorlando.org/shows/hyprov-05-dec",
+      "imageUrl": null,
+      "tags": [
+        "Comedy"
+      ]
+    }
+  ],
+  "usage": {
+    "inputTokens": 162166,
+    "outputTokens": 12296,
+    "webFetches": 1
+  },
+  "model": "claude-opus-5-5",
+  "ms": 103362
+}

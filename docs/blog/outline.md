@@ -27,7 +27,7 @@ Revise this once results are in. If the results contradict it, the post is about
 3. **How assistants read a URL.** The fetch, reduce, read steps. What each provider's fetch tool documents and what it leaves out (no JavaScript in Anthropic's; cache-first in Gemini's). Source: [../research/how-llms-read-the-web.md](../research/how-llms-read-the-web.md).
 4. **The experiment.** Four strategies, one schema, one prompt. How the answer keys were made and why a person had to make them. What counts as a match.
 5. **Results.** Accuracy by strategy and by page type. Where times go wrong. What happens on a page with no events. Cost and speed per page. Variation between repeated runs.
-6. **What surprised us.** Already in hand: none of six readable listing pages carried structured event data; most pages did not need a browser; one site blocked us outright.
+6. **What surprised us.** Already in hand: most pages did not need a browser; one site blocked us outright, and the hosted fetch tool returned an empty result for it with no error.
 7. **The design that follows.** Which steps we own and why. The decision table from the proof-of-concept document, filled in with real outcomes.
 8. **What is still unsolved.** Bot blocking, injection, cost at scale, duplicates, recurring events. Link to [../deferred-concerns.md](../deferred-concerns.md).
 9. **What I would tell another team.** Three or four transferable points.
