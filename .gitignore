@@ -51,3 +51,4 @@ next-env.d.ts
 /poc/results/
 /poc/runs/*/review.html
 /poc/results/*/review.html
+/poc/live/

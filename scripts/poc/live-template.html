@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventuo: live review</title>
+<style>
+/*__CSS__*/
+  .run { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:16px; }
+  .run .row { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-top:10px; }
+  .run input[type=text] { flex:1; min-width:260px; }
+  .run input.small { width:90px; min-width:0; flex:none; }
+  .note { color:var(--muted); font-size:13px; margin-top:8px; }
+  table.results { border-collapse:collapse; width:100%; font-size:14px; margin-top:10px; }
+  table.results th, table.results td { text-align:left; padding:4px 10px 4px 0; border-bottom:1px solid var(--line); }
+  .err { color:var(--bad); }
+  .stack { display:flex; flex-direction:column; gap:6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Eventuo live review</h1>
+  <span class="progress" id="progress"></span>
+  <span class="grow"></span>
+  <label class="hidden">Source <select id="filter-source"></select></label>
+  <label><input type="checkbox" id="filter-open"> Only unreviewed</label>
+  <label>Your name <input type="text" id="reviewer" size="12"></label>
+  <button id="download">Download verdicts.json</button>
+</header>
+<main>
+  <div class="run">
+    <h2 style="margin:0 0 4px;font-size:17px">Try a page</h2>
+    <div class="note">Paste any events page, or pick a saved one. Claude reads it and the events appear below for you to check against the page.</div>
+    <div class="row">
+      <input type="text" id="url" list="saved" placeholder="https://example.com/events" autocomplete="off">
+      <datalist id="saved"></datalist>
+    </div>
+    <div class="row" id="strategies"></div>
+    <div class="row">
+      <label>ZIP <input type="text" class="small" id="zip" maxlength="5"></label>
+      <label>Radius (mi) <input type="text" class="small" id="radius" maxlength="3"></label>
+      <button class="primary" id="go">Run</button>
+      <label>Earlier run <select id="earlier"><option value="">Open an earlier run…</option></select></label>
+    </div>
+    <div class="note" id="cost"></div>
+    <div class="note" id="status" role="status"></div>
+    <table class="results hidden" id="results"></table>
+  </div>
+  <div id="sources"></div>
+</main>
+<script id="live" type="application/json">__LIVE__</script>
+<script>
+/*__JS__*/
+</script>
+<script>
+(function () {
+  "use strict";
+  var LIVE = JSON.parse(document.getElementById("live").textContent);
+  function byId(id) { return document.getElementById(id); }
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; }
+
+  function api(path, body) {
+    return fetch(path, {
+      method: body ? "POST" : "GET",
+      headers: { "content-type": "application/json", "x-live-token": LIVE.token },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); });
+  }
+
+  // saved pages for the URL box
+  LIVE.sources.forEach(function (s) {
+    var o = el("option"); o.value = s.url; o.label = s.name; byId("saved").appendChild(o);
+  });
+
+  var strategyBoxes = {};
+  LIVE.strategies.forEach(function (s) {
+    var box = document.createElement("input"); box.type = "checkbox"; box.checked = !!s.default;
+    strategyBoxes[s.id] = box;
+    var label = document.createElement("label");
+    label.className = "stack";
+    var line = el("span"); line.appendChild(box); line.appendChild(document.createTextNode(" " + s.label));
+    label.appendChild(line);
+    var hint = el("span", s.hint, "note"); hint.style.margin = "0 0 0 22px"; label.appendChild(hint);
+    box.addEventListener("change", costNote);
+    byId("strategies").appendChild(label);
+  });
+  byId("zip").value = LIVE.area.targetZip;
+  byId("radius").value = LIVE.area.radiusMiles;
+
+  function chosen() { return LIVE.strategies.filter(function (s) { return strategyBoxes[s.id].checked; }).map(function (s) { return s.id; }); }
+  function costNote() {
+    var n = chosen().length;
+    byId("cost").textContent = n
+      ? n + " Claude call" + (n === 1 ? "" : "s") + " per run (" + LIVE.model + "). From the first run: about 5 to 10 cents for a small page, up to about 45 cents for a page with 50+ events; the hosted fetch adds about 10 cents. The prompt assumes the Orlando area and Eastern time, so events outside it are dropped."
+      : "Pick at least one strategy.";
+  }
+  costNote();
+
+  function showResults(results) {
+    var table = byId("results");
+    table.textContent = "";
+    var head = document.createElement("tr");
+    ["Strategy", "Events", "Time", "Tokens in / out", "Note"].forEach(function (h) { head.appendChild(el("th", h)); });
+    table.appendChild(head);
+    results.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.appendChild(el("td", r.strategy));
+      tr.appendChild(el("td", r.ok ? String(r.events) : "failed"));
+      tr.appendChild(el("td", (r.ms / 1000).toFixed(1) + " s"));
+      tr.appendChild(el("td", r.usage ? r.usage.inputTokens + " / " + r.usage.outputTokens : ""));
+      tr.appendChild(el("td", r.error || (r.truncated ? "page text was cut to fit" : ""), r.error ? "err" : ""));
+      table.appendChild(tr);
+    });
+    table.classList.remove("hidden");
+  }
+
+  function mountRun(body) {
+    ReviewUI.mount({
+      data: body.data,
+      seed: body.verdicts || null,
+      storageKey: "eventuo-review:" + body.runId,
+      onSave: function (exported) { api("/api/verdicts", { runId: body.runId, verdicts: exported }); }
+    });
+    byId("filter-source").parentElement.classList.add("hidden");
+  }
+
+  function refreshEarlier(selectId) {
+    api("/api/runs").then(function (r) {
+      var sel = byId("earlier");
+      sel.textContent = "";
+      var first = el("option", "Open an earlier run…"); first.value = ""; sel.appendChild(first);
+      (r.json.runs || []).forEach(function (run) {
+        var o = el("option", run.url + "  (" + run.id.slice(0, 16).replace("T", " ") + ")"); o.value = run.id; sel.appendChild(o);
+      });
+      if (selectId) sel.value = selectId;
+    });
+  }
+  refreshEarlier();
+
+  byId("earlier").addEventListener("change", function () {
+    var id = byId("earlier").value;
+    if (!id) return;
+    byId("status").textContent = "Opening…";
+    api("/api/runs/" + encodeURIComponent(id)).then(function (r) {
+      if (!r.ok) { byId("status").textContent = r.json.error || "Could not open that run."; return; }
+      byId("status").textContent = "Opened " + r.json.url + ". Reviewing a page that has changed since the run will not match.";
+      showResults(r.json.results);
+      mountRun(r.json);
+    });
+  });
+
+  byId("go").addEventListener("click", function () {
+    var url = byId("url").value.trim();
+    var strategies = chosen();
+    if (!url || !strategies.length) { byId("status").textContent = "Enter a URL and pick at least one strategy."; return; }
+    var go = byId("go");
+    go.disabled = true;
+    byId("status").textContent = "Running " + strategies.join(", ") + "… this usually takes 10 to 40 seconds, longer for pages with many events.";
+    api("/api/run", { url: url, strategies: strategies, zip: byId("zip").value.trim(), radius: byId("radius").value.trim() })
+      .then(function (r) {
+        go.disabled = false;
+        if (!r.ok) { byId("status").textContent = r.json.error || "The run failed."; return; }
+        var n = r.json.data.sources.reduce(function (a, s) { return a + s.clusters.reduce(function (b, c) { return b + c.items.length; }, 0); }, 0);
+        byId("status").textContent = n
+          ? "Done. Check each event below against " + url + ", then mark it. Marks save automatically."
+          : "Done, but no events came back. Open the page and check whether it lists any, or see the notes in the table.";
+        showResults(r.json.results);
+        mountRun(r.json);
+        refreshEarlier(r.json.runId);
+      })
+      .catch(function () { go.disabled = false; byId("status").textContent = "Could not reach the local server. Is `npm run poc:live` still running?"; });
+  });
+
+  // an empty page until the first run
+  ReviewUI.mount({ data: { run: "none", sources: [] }, storageKey: "eventuo-review:none" });
+})();
+</script>
+</body>
+</html>

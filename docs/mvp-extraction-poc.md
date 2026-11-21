@@ -70,6 +70,9 @@ Requirements: `ANTHROPIC_API_KEY` in `.env`, and Google Chrome installed (the `r
 | `scripts/poc/html.ts` | Fetching, rendering, HTML → Markdown |
 | `scripts/poc/score.ts` | Matching results against an answer key |
 | `scripts/poc/review.ts`, `review-template.html` | Builds the review sheet from a run |
+| `scripts/poc/review-ui/` | The review cards' script and styles, shared by the sheet and the live page |
+| `scripts/poc/live.ts`, `live-template.html` | The local live page and its server (`npm run poc:live`) |
+| `scripts/poc/extract.ts` | Runs one strategy on one page; used by the batch runner and the live page |
 | `scripts/poc/review-score.ts` | Turns a reviewer's `verdicts.json` into per-strategy numbers |
 | `src/lib/extraction/` | The model calls and prompt, shared with the app |
 
@@ -196,16 +199,32 @@ Ways to learn more about content with less manual work. The review sheet is buil
 
 ### Reviewing a run (the review sheet)
 
-The review sheet turns "list every event on the page" into "judge this list", which is quicker.
+The review sheet turns "list every event on the page" into "judge this list", which is quicker. There are two ways to use it.
+
+**Quick way: the live page (one URL at a time).** For checking a page you choose, without running every source:
+
+```bash
+npm run poc:live
+```
+
+It opens a local page. Paste any URL (or pick a saved one), choose which strategies to use (plain fetch is ticked by default), and press Run. About 10 to 40 seconds later the extracted events appear as cards below, and you check them against the page and mark them right there. Marks save automatically. Each run is stored in `poc/live/<run>/` (gitignored) and can be reopened from the "Earlier run" list. Each strategy you tick is one Claude call: about 5 to 10 cents for a small page, up to about 45 cents for one with 50+ events, plus about 10 cents for the hosted fetch (estimates from the first run). The page shows this before you run.
+
+Things to know about the live page:
+
+- It is local only. It listens on 127.0.0.1, requires a token that only the page it served has, and fetches whatever URL you type with no protection against internal addresses. Don't expose it to a network.
+- The prompt still assumes the Orlando area and Eastern time, so events outside it are dropped. Use the ZIP and radius boxes for Orlando-area pages; a page for another city will look empty.
+- A folder in `poc/live/` works with the scoring command below, so a reviewed live run can be scored like any other.
+
+**Batch way: a run folder.** For checking a whole run of the test script:
 
 ```bash
 npm run poc:review -- poc/results/<run folder>
 ```
 
-1. Open `review.html` in that folder in a browser. Each returned event is a card next to a link to its source page. Events several strategies returned identically appear once, marked with which strategies returned them. If strategies disagree on a detail (say the start time), each version is its own card.
+1. Open `review.html` in that folder in a browser (the live page does this step for you). Each returned event is a card next to a link to its source page. Events several strategies returned identically appear once, marked with which strategies returned them. If strategies disagree on a detail (say the start time), each version is its own card.
 2. Mark each card **Right**, **Wrong detail** (tick which: time, date, venue, price, link, other), **Not on the page**, or **Unsure**. Marks are saved in the browser as you go.
 3. At the bottom of each source, list events that are on the page but that no strategy returned.
-4. Press **Download verdicts.json** and save it in the run folder. Then:
+4. Press **Download verdicts.json** and save it in the run folder (the live page saves it for you). Then:
 
 ```bash
 npm run poc:review-score -- poc/results/<run folder>

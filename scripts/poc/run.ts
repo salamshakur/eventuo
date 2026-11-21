@@ -6,39 +6,11 @@
 //   npm run poc -- --source dr-phillips --strategy http-text,rendered-text
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import {
-  extractFromPageText,
-  extractWithHostedFetch,
-  type ExtractedEvent,
-  type ExtractionUsage,
-} from "../../src/lib/extraction/claude";
-import { fetchHtml, htmlToText, renderHtml, type Page } from "./html";
-import { score, type GoldFile, type Score } from "./score";
+import { pageStats, runTimed, STRATEGIES, type Area, type Outcome, type TestSource } from "./extract";
+import { fetchHtml, renderHtml } from "./html";
+import { score, type GoldFile } from "./score";
 
-const STRATEGIES = ["hosted-fetch", "http-text", "rendered-text"] as const;
-type Strategy = (typeof STRATEGIES)[number];
-
-type TestSource = { id: string; name: string; url: string; notes?: string };
-type Config = {
-  area: { targetZip: string; radiusMiles: number };
-  timeZone: string;
-  sources: TestSource[];
-};
-
-type PageStats = { status: number; htmlBytes: number; textChars: number; truncated: boolean };
-
-type Outcome = {
-  source: string;
-  strategy: Strategy;
-  ok: boolean;
-  error?: string;
-  ms: number;
-  events: ExtractedEvent[];
-  usage?: ExtractionUsage;
-  model?: string;
-  page?: PageStats;
-  score?: Score;
-};
+type Config = { area: Area; timeZone: string; sources: TestSource[] };
 
 const ROOT = path.resolve(__dirname, "../../poc");
 const config = JSON.parse(readFileSync(path.join(ROOT, "sources.json"), "utf8")) as Config;
@@ -46,37 +18,6 @@ const config = JSON.parse(readFileSync(path.join(ROOT, "sources.json"), "utf8"))
 function option(name: string): string[] {
   const index = process.argv.indexOf(`--${name}`);
   return index >= 0 && process.argv[index + 1] ? process.argv[index + 1].split(",") : [];
-}
-
-function pageStats(page: Page): PageStats & { text: string } {
-  const { text, truncated } = htmlToText(page.html);
-  return {
-    status: page.status,
-    htmlBytes: Buffer.byteLength(page.html),
-    textChars: text.length,
-    truncated,
-    text,
-  };
-}
-
-type StrategyResult = Omit<Outcome, "ms" | "score"> & { pageText?: string };
-
-async function runStrategy(source: TestSource, strategy: Strategy): Promise<StrategyResult> {
-  const base = { source: source.id, strategy, ok: true };
-
-  if (strategy === "hosted-fetch") {
-    const { events, usage, model } = await extractWithHostedFetch(source, config.area);
-    return { ...base, events, usage, model };
-  }
-
-  const page = strategy === "rendered-text" ? await renderHtml(source.url) : await fetchHtml(source.url);
-  const { text, ...stats } = pageStats(page);
-
-  if (page.status >= 400) throw new Error(`Page answered HTTP ${page.status}`);
-  if (text.length < 200) throw new Error(`Page has almost no text (${text.length} characters)`);
-
-  const { events, usage, model } = await extractFromPageText(source, config.area, text);
-  return { ...base, events, usage, model, page: stats, pageText: text };
 }
 
 function loadGold(sourceId: string): GoldFile | null {
@@ -141,17 +82,9 @@ async function main() {
   for (const source of sources) {
     const gold = loadGold(source.id);
     for (const strategy of strategies) {
-      const started = Date.now();
-      const { pageText, ...result }: StrategyResult = await runStrategy(source, strategy).catch((error: unknown) => ({
-        source: source.id,
-        strategy,
-        ok: false,
-        events: [],
-        error: error instanceof Error ? error.message.split("\n")[0] : String(error),
-      }));
+      const { pageText, ...result } = await runTimed(source, strategy, config.area);
       const outcome: Outcome = {
         ...result,
-        ms: Date.now() - started,
         score: gold && result.ok ? score(result.events, gold.events, config.timeZone) : undefined,
       };
       outcomes.push(outcome);

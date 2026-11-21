@@ -13,6 +13,7 @@
     "db:studio": "prisma studio",
     "setup": "sh scripts/setup-env.sh && prisma migrate deploy && prisma db seed",
     "poc": "tsx --env-file=.env scripts/poc/run.ts",
+    "poc:live": "tsx --env-file=.env scripts/poc/live.ts",
     "poc:review": "tsx scripts/poc/review.ts",
     "poc:review-score": "tsx scripts/poc/review-score.ts"
   },

@@ -14,8 +14,8 @@ import path from "node:path";
 import type { ExtractedEvent } from "../../src/lib/extraction/claude";
 import { localParts, TITLE_MATCH_THRESHOLD, titleSimilarity } from "./score";
 
-type RunFile = { source: string; strategy: string; ok: boolean; events: ExtractedEvent[] };
-type Config = { timeZone: string; sources: { id: string; name: string; url: string }[] };
+export type RunFile = { source: string; strategy: string; ok: boolean; events: ExtractedEvent[] };
+export type Config = { timeZone: string; sources: { id: string; name: string; url: string }[] };
 
 type Cluster = { id: string; title: string; date: string; versions: Map<string, ReviewItem> };
 
@@ -125,6 +125,59 @@ export function buildItems(runs: RunFile[], timeZone: string): Map<string, Clust
   return bySource;
 }
 
+export type ReviewData = {
+  run: string;
+  sources: {
+    id: string;
+    name: string;
+    url: string;
+    failed: string[];
+    pages: { strategy: string; file: string }[];
+    clusters: { id: string; items: ReviewItem[] }[];
+  }[];
+};
+
+// The data the review page draws, from a set of finished runs. `pageHref` turns a
+// saved page-text file name into a link, or null if that file was not saved.
+export function buildReviewData(
+  runs: RunFile[],
+  config: Config,
+  run: string,
+  pageHref: (file: string) => string | null
+): ReviewData {
+  const bySource = buildItems(runs, config.timeZone);
+  const sources = config.sources
+    .filter((source) => runs.some((r) => r.source === source.id))
+    .map((source) => ({
+      id: source.id,
+      name: source.name,
+      url: source.url,
+      failed: runs.filter((r) => r.source === source.id && !r.ok).map((r) => r.strategy),
+      pages: STRATEGY_ORDER.flatMap((strategy) => {
+        const file = pageHref(`${source.id}.${strategy}.md`);
+        return file ? [{ strategy, file }] : [];
+      }),
+      clusters: (bySource.get(source.id) ?? []).map((cluster) => ({ id: cluster.id, items: [...cluster.versions.values()] })),
+    }));
+  return { run, sources };
+}
+
+const UI_DIR = path.resolve(__dirname, "review-ui");
+
+// The page's own stylesheet and script, for pages that must work as one file.
+export const reviewUi = () => ({
+  css: readFileSync(path.join(UI_DIR, "review-ui.css"), "utf8"),
+  js: readFileSync(path.join(UI_DIR, "review-ui.js"), "utf8"),
+});
+
+// "<" is escaped so event text from a model can never close a script tag.
+export function embedJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(new RegExp("\\u2028", "g"), "\\u2028")
+    .replace(new RegExp("\\u2029", "g"), "\\u2029");
+}
+
 function main() {
   const dir = process.argv[2];
   if (!dir || !existsSync(dir)) {
@@ -141,35 +194,21 @@ function main() {
     process.exit(1);
   }
 
-  const bySource = buildItems(runs, config.timeZone);
-  const sources = config.sources
-    .filter((source) => runs.some((run) => run.source === source.id))
-    .map((source) => {
-      const clusters = bySource.get(source.id) ?? [];
-      return {
-        id: source.id,
-        name: source.name,
-        url: source.url,
-        failed: runs.filter((run) => run.source === source.id && !run.ok).map((run) => run.strategy),
-        pages: STRATEGY_ORDER.filter((s) => existsSync(path.join(dir, "pages", `${source.id}.${s}.md`))).map(
-          (s) => ({ strategy: s, file: `pages/${source.id}.${s}.md` })
-        ),
-        clusters: clusters.map((cluster) => ({ id: cluster.id, items: [...cluster.versions.values()] })),
-      };
-    });
+  const data = buildReviewData(runs, config, path.basename(path.resolve(dir)), (file) =>
+    existsSync(path.join(dir, "pages", file)) ? `pages/${file}` : null
+  );
 
-  const data = { run: path.basename(path.resolve(dir)), sources };
+  const { css, js } = reviewUi();
   const template = readFileSync(path.resolve(__dirname, "review-template.html"), "utf8");
-  // "<" is escaped so event text from a model can never close the script tag.
-  const json = JSON.stringify(data)
-    .replace(/</g, "\\u003c")
-    .replace(new RegExp("\\u2028", "g"), "\\u2028")
-    .replace(new RegExp("\\u2029", "g"), "\\u2029");
+  const html = template
+    .replace("/*__CSS__*/", () => css)
+    .replace("/*__JS__*/", () => js)
+    .replace("__DATA__", () => embedJson(data));
   const out = path.join(dir, "review.html");
-  writeFileSync(out, template.replace("__DATA__", () => json));
+  writeFileSync(out, html);
 
-  const items = sources.reduce((n, s) => n + s.clusters.reduce((m, c) => m + c.items.length, 0), 0);
-  console.log(`Wrote ${out}\n${items} items to review across ${sources.length} sources.`);
+  const items = data.sources.reduce((n, s) => n + s.clusters.reduce((m, c) => m + c.items.length, 0), 0);
+  console.log(`Wrote ${out}\n${items} items to review across ${data.sources.length} sources.`);
 }
 
 if (require.main === module) main();
