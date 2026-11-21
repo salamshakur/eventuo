@@ -90,6 +90,8 @@ Secrets live in 1Password, so on each new device: install the 1Password CLI, clo
 | `npm run poc -- --probe` | Extraction proof of concept: fetch and measure the test pages, no model calls |
 | `npm run poc` | Extraction proof of concept: run every strategy on every test source (uses the API key) |
 | `GET /api/dev/claude-check` | Dev-only endpoint (with `npm run dev` running): sends Claude one tiny message to confirm `ANTHROPIC_API_KEY` works |
+| `npm run poc:review -- <run folder>` | Builds `review.html` in a run folder, a page for marking each returned event right, wrong or invented |
+| `npm run poc:review-score -- <run folder>` | Turns the downloaded `verdicts.json` into per-strategy numbers |
 | `npm run lint` | ESLint |
 | `npx tsc --noEmit` | Type check |
 

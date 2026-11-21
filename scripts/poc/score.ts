@@ -14,10 +14,10 @@ export type Score = {
   timeExact: number; // of the matched events, how many have the right start time
 };
 
-const TITLE_MATCH_THRESHOLD = 0.5;
+export const TITLE_MATCH_THRESHOLD = 0.5;
 
 // "2026-11-13" and "19:00" in the given timezone. A date with no time has no clock part.
-function localParts(value: string, timeZone: string): { date: string; time: string | null } | null {
+export function localParts(value: string, timeZone: string): { date: string; time: string | null } | null {
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return { date: value, time: null };
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return null;
@@ -38,7 +38,7 @@ function words(title: string): Set<string> {
 
 // Share of words the two titles have in common (Jaccard), so "Jazz Night" and
 // "Jazz Night at the Abbey" still pair up.
-function titleSimilarity(a: string, b: string): number {
+export function titleSimilarity(a: string, b: string): number {
   const left = words(a);
   const right = words(b);
   if (!left.size || !right.size) return 0;

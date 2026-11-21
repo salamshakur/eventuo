@@ -59,7 +59,9 @@ function pageStats(page: Page): PageStats & { text: string } {
   };
 }
 
-async function runStrategy(source: TestSource, strategy: Strategy): Promise<Omit<Outcome, "ms" | "score">> {
+type StrategyResult = Omit<Outcome, "ms" | "score"> & { pageText?: string };
+
+async function runStrategy(source: TestSource, strategy: Strategy): Promise<StrategyResult> {
   const base = { source: source.id, strategy, ok: true };
 
   if (strategy === "hosted-fetch") {
@@ -74,7 +76,7 @@ async function runStrategy(source: TestSource, strategy: Strategy): Promise<Omit
   if (text.length < 200) throw new Error(`Page has almost no text (${text.length} characters)`);
 
   const { events, usage, model } = await extractFromPageText(source, config.area, text);
-  return { ...base, events, usage, model, page: stats };
+  return { ...base, events, usage, model, page: stats, pageText: text };
 }
 
 function loadGold(sourceId: string): GoldFile | null {
@@ -140,7 +142,7 @@ async function main() {
     const gold = loadGold(source.id);
     for (const strategy of strategies) {
       const started = Date.now();
-      const result = await runStrategy(source, strategy).catch((error: unknown) => ({
+      const { pageText, ...result }: StrategyResult = await runStrategy(source, strategy).catch((error: unknown) => ({
         source: source.id,
         strategy,
         ok: false,
@@ -154,6 +156,10 @@ async function main() {
       };
       outcomes.push(outcome);
       writeFileSync(path.join(runDir, `${source.id}.${strategy}.json`), JSON.stringify(outcome, null, 2));
+      if (pageText) {
+        mkdirSync(path.join(runDir, "pages"), { recursive: true });
+        writeFileSync(path.join(runDir, "pages", `${source.id}.${strategy}.md`), pageText);
+      }
       console.log(`${source.id} · ${strategy}: ${outcome.ok ? `${outcome.events.length} events` : outcome.error}`);
     }
   }

@@ -69,6 +69,8 @@ Requirements: `ANTHROPIC_API_KEY` in `.env`, and Google Chrome installed (the `r
 | `scripts/poc/run.ts` | The runner |
 | `scripts/poc/html.ts` | Fetching, rendering, HTML → Markdown |
 | `scripts/poc/score.ts` | Matching results against an answer key |
+| `scripts/poc/review.ts`, `review-template.html` | Builds the review sheet from a run |
+| `scripts/poc/review-score.ts` | Turns a reviewer's `verdicts.json` into per-strategy numbers |
 | `src/lib/extraction/` | The model calls and prompt, shared with the app |
 
 ### Writing an answer key
@@ -183,14 +185,45 @@ The first run compared **how many events** each strategy returned, and whether t
 
 Today the only way to measure correctness is a hand-written answer key (see "Writing an answer key"). `scripts/poc/score.ts` then checks date, title and start time; it does not yet check venue, address, price or link. Precision and recall from answer keys remain the measure of accuracy.
 
-Ways to learn more about content with less manual work. None is built yet, and each answers a narrower question than an answer key does:
+Ways to learn more about content with less manual work. The review sheet is built (see below); the others are not. Each answers a narrower question than an answer key does:
 
 | Option | What it does | What it can and can't tell us |
 |---|---|---|
-| Review sheet | The script lists every returned event next to a link to its source page, and a person marks each as right, wrong time, or invented. | Judging a list is faster than writing one from scratch. Finds wrong and invented events (precision) but not missed ones (recall). |
+| Review sheet (built) | A web page lists every returned event next to a link to its source page, and a person marks each as right, wrong detail, or not on the page. | Judging a list is faster than writing one from scratch. Finds wrong and invented events (precision), and counts misses only if the reviewer lists them. |
 | Grounding check | Automatically tests whether each returned title, date, time and price appears in the page text the model was given. | Flags invented or garbled details with no human. Can't prove a detail belongs to the right event. Only works where we hold the text (`http-text`, `rendered-text`), not `hosted-fetch`. |
 | Field-by-field comparison | Compares the same event across strategies field by field, not just counts. | Shows where strategies disagree. Agreement is not truth. |
 | Full key on a few pages | A complete key, including venue, price and link, for three or four pages. | The strongest evidence on those pages, and the most manual effort. |
+
+### Reviewing a run (the review sheet)
+
+The review sheet turns "list every event on the page" into "judge this list", which is quicker.
+
+```bash
+npm run poc:review -- poc/results/<run folder>
+```
+
+1. Open `review.html` in that folder in a browser. Each returned event is a card next to a link to its source page. Events several strategies returned identically appear once, marked with which strategies returned them. If strategies disagree on a detail (say the start time), each version is its own card.
+2. Mark each card **Right**, **Wrong detail** (tick which: time, date, venue, price, link, other), **Not on the page**, or **Unsure**. Marks are saved in the browser as you go.
+3. At the bottom of each source, list events that are on the page but that no strategy returned.
+4. Press **Download verdicts.json** and save it in the run folder. Then:
+
+```bash
+npm run poc:review-score -- poc/results/<run folder>
+```
+
+This writes `review-results.md` with, per strategy, how many events were right, wrong or invented, which details were wrong, and how many of the known real events it found. Commit `verdicts.json` and `review-results.md` with the run; `review.html` is rebuilt on demand and is gitignored.
+
+What the numbers mean:
+
+- **Precision** is right ÷ judged. It includes the correctness of every field you check, so an event with a wrong time counts against it.
+- **Share of events found** only knows about events some strategy returned or you listed as missed, so it is a lower bound. It cannot see events nobody noticed.
+- Unsure and unreviewed cards are left out.
+
+Limits to know about:
+
+- **Review a run the same day you make it.** The sheet compares against the live page, and event pages change daily. A run saves the text the model was given in `pages/` (for `http-text` and `rendered-text`), linked from the sheet, as a fallback. The first run's raw output was committed without those files and its pages have since moved on, so it cannot be reviewed meaningfully now.
+- It is a lot of cards for a long page. The first run produced 154 cards across 7 sources, and The Plaza Live alone has about 54 events. Reviewing a smaller set of sources is reasonable.
+- The sheet shows what the model returned. A reviewer can only mark a field wrong if they check it, so check the time and venue, not only the title.
 
 ## Choosing test sources
 

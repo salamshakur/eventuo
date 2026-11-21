@@ -87,6 +87,8 @@ Every model call is forced to answer in the same JSON shape, defined in `src/lib
 - The script prints a line per run, then a table, and saves everything to `poc/results/<timestamp>/` (gitignored). The first full run is kept in the repo at [poc/runs/2026-11-14-first-run/](../poc/runs/2026-11-14-first-run/README.md).
 - `summary.md` in that folder is written by the script. It is the raw results table: events found, time and tokens per run.
 - One JSON file per run holds every event returned, so individual events can be checked against the live page.
+- `pages/` holds the text each `http-text` and `rendered-text` run gave the model.
+- `npm run poc:review -- <folder>` turns the run into a review sheet for checking events by hand (see "Reviewing a run" in [mvp-extraction-poc.md](mvp-extraction-poc.md)).
 - `docs/mvp-extraction-poc.md` is the write-up. It is written by hand from those results, with interpretation.
 
 ## Size, time and cost of a run

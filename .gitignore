@@ -49,3 +49,5 @@ next-env.d.ts
 
 # extraction proof-of-concept run outputs
 /poc/results/
+/poc/runs/*/review.html
+/poc/results/*/review.html

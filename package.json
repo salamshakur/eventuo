@@ -12,7 +12,9 @@
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
     "setup": "sh scripts/setup-env.sh && prisma migrate deploy && prisma db seed",
-    "poc": "tsx --env-file=.env scripts/poc/run.ts"
+    "poc": "tsx --env-file=.env scripts/poc/run.ts",
+    "poc:review": "tsx scripts/poc/review.ts",
+    "poc:review-score": "tsx scripts/poc/review-score.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",
