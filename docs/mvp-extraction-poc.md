@@ -119,7 +119,7 @@ What this shows, before any model is involved:
 
 - **Most of these pages are static enough.** Four of six return the same text, to within 4%, with or without a browser. Orlando Weekly gains 14% when rendered. Visit Orlando gains 72%, so a plain fetch probably misses events there.
 - **Bot blocking is real.** One of seven sources refuses both a plain fetch and headless Chrome. The product needs a clear "couldn't read this page" state, as the mockup already shows.
-- **Pages are small.** Anthropic's fetch docs give about 2,500 tokens for a 10 kB page ([source](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)); at roughly that rate these pages are about 1,500 to 23,000 tokens each, so model cost per page is modest.
+- **Pages are bigger in tokens than their size suggests.** Anthropic's fetch docs give about 2,500 tokens for a 10 kB page ([source](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)), about 4 characters per token. An earlier draft of this note applied that rate to our pages and was wrong: our cleaned text runs at about 2 characters per token, so these pages are about 4,500 to 44,000 tokens each. See "Token use and cost" below.
 
 ### 14 November 2026: first model run (Claude Opus 5.5, no answer keys yet)
 
@@ -181,6 +181,61 @@ What it suggests (nothing here is scored):
 Estimated spend: about 676,000 input and 66,000 output tokens, roughly $4 at Opus 5.5 prices. This is estimated from the token counts, not read from a bill.
 
 Not yet tested: accuracy against answer keys, run-to-run variation, cheaper models, a page with no events, whether anything was invented, and whether events beyond the first couple of days are being dropped (most pages returned only 14 and 15 November).
+
+## Token use and cost
+
+Where the first run's tokens went. The run used about 677,000 input and 65,500 output tokens, roughly $4.00 at Opus 5.5 prices ($4 per million input, $20 per million output): about $2.70 for input and $1.30 for output. Token counts for the pieces below were measured with Anthropic's token-counting endpoint on 21 November 2026, from the saved results and from the pages fetched again that day.
+
+### Input: what we send
+
+Every call sends the instructions and output format (about 330 tokens) plus the page. The page is nearly all of it.
+
+| Strategy | Input tokens (7 sources) | Cost |
+|---|---|---|
+| `hosted-fetch` | about 427,000 | about $1.71 |
+| `http-text` | about 122,000 | about $0.49 |
+| `rendered-text` | about 129,000 | about $0.51 |
+
+- **The hosted fetch tool accounts for 63% of all input.** On four of the five pages where it found events, it used 4 to 8 times the input of the plain fetch for the same page (UCF 43,696 against 5,561; The Plaza Live 162,166 against 35,048). On the largest page, City of Orlando, it used less (33,201 against 42,968). That fits its documented dynamic filtering, which filters a long page with code before the model reads it, but I have not confirmed why the small pages cost so much more. Even Dr. Phillips, where it fetched nothing, cost 26,544.
+- **Our page text is about 2 characters per token, not 4.** The Markdown keeps every link and image address, and long web addresses are expensive in tokens. In the three pages re-measured, link addresses alone were 52% of the tokens on UCF, 53% on Downtown Orlando and 36% on The Plaza Live. The Plaza Live's image lines added another 41%; removing both cut it by 65% (33,719 tokens down to 11,693).
+
+### Output: what Claude writes
+
+Output is billed at five times the input rate, and it is mostly the events themselves.
+
+- **81% of billed output tokens are the event JSON.** Counting the returned JSON exactly gave 52,325 of the 64,683 output tokens in the runs that returned events. The other 19% is not shown separately; it is likely the model's reasoning, since thinking is always on for this model and is billed as output, but the usage report does not split it out.
+- **An event costs about 220 to 255 tokens to write**, and most of that is fields. Measured by removing each field in turn:
+
+| Field | Share of the JSON, The Plaza Live (53 events) | Share, Downtown Orlando (10 events) |
+|---|---|---|
+| `imageUrl` | 30% (77 tokens per event) | 4% |
+| `url` (link to the event) | 14% | 17% |
+| `description` | 10% | 17% |
+| `startAt` | 9% | 10% |
+| everything else (title, venue, address parts, price, tags, free flag, end time) | 37% | 52% |
+
+Keeping only title, start, end, venue and the free flag would cut the JSON by 75% on The Plaza Live and 69% on Downtown Orlando.
+
+- **Long pages cost the most.** The Plaza Live has 53 to 54 events and cost about $0.44 on the plain fetch (35,048 input and 15,091 output tokens), against about $0.04 for UCF's two events.
+
+### Ways to cut the cost
+
+Ordered by how much the measurements above support them. None has been applied yet; the ones marked untested need a run to confirm.
+
+| Lever | Why it should help | Evidence and trade-off |
+|---|---|---|
+| Stop asking for fields we don't use | Output is billed at five times the input rate, and fields are most of it | Measured: five core fields cut the JSON 69 to 75%. [product.md](product.md) says Eventuo links back and does not republish images, so `imageUrl` (30% on The Plaza Live) is not needed. `description` and `tags` depend on the design. |
+| Own the fetch instead of `hosted-fetch` | The hosted tool is 63% of input | Measured. Plain fetch matched it on every page where both read it. Also needed to skip unchanged pages. |
+| Skip pages that haven't changed | A page that is the same as yesterday needs no model call | Untested. Needs us to hold the text, so it cannot be done with `hosted-fetch`. |
+| Shorten addresses before sending | Link and image addresses are 36 to 65% of input tokens | Measured upper bound (the figures above remove them completely). A real version would swap each address for a short code and expand it again in our code, keeping the event link. Untested. |
+| A cheaper model | Haiku 5.5 is listed at $0.10 and $0.50 per million tokens, about 40 times cheaper than Opus 5.5; Sonnet 5.5 at $2 and $10, about half | Prices are from the model price table of 3 November 2026. Accuracy is the open question, and the review sheet is how to measure it. Try it with `CLAUDE_MODEL=claude-haiku-5-5 npm run poc:live`. |
+| Lower reasoning effort | About a fifth of output is not event text, probably reasoning | Untested. Extraction is a simple task, so low effort may lose nothing. |
+| Only ask for events in a window (for example the next 30 days) | A page that lists months of events costs for every one | Untested. Changes what the product shows. |
+| The Message Batches API | Listed as half price for work that can wait up to a day, which fits a once-a-day sync | Untested. Not usable for the live page. |
+
+Prompt caching is not worth pursuing: the shared instructions are only about 330 tokens, and the page differs every time.
+
+For scale: on the plain fetch, the six pages that returned text averaged about $0.15 each at Opus 5.5 prices. Ten sources checked daily would be about $1.50 a day, or $45 a month, for one user. This is why the levers above matter before there are many users.
 
 ## What the first run measures, and what it doesn't
 
