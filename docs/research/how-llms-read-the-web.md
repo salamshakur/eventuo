@@ -43,6 +43,10 @@ The page moved: `ai.google.dev/gemini-api/docs/url-context` now redirects to the
 - A response that used the tool includes actions of type `search`, `open_page` and `find_in_page`.
 - Setting `external_web_access: false` on the `web_search` tool runs it in an offline, cache-only mode.
 
+### Local models (to be continued)
+
+Not researched yet. A local model has no provider fetch tool, so it would only ever be the "own it" route: we fetch and render, the model reads text. To cover: which models and servers are realistic, context-window limits for long pages, and speed per page.
+
 ### Who is fetching, and robots.txt
 
 - **Anthropic** says it uses three robots: ClaudeBot (collects web content that could contribute to model training), Claude-User (accesses websites when individuals ask Claude questions) and Claude-SearchBot (improves search result quality). It says its bots honour `robots.txt` directives ([Anthropic: crawler FAQ](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)).

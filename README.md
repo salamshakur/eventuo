@@ -13,7 +13,7 @@ The current work is a proof of concept for the question the whole product depend
 | Document | What it covers |
 |---|---|
 | [docs/product.md](docs/product.md) | What Eventuo is, its features, and how far the code is from it |
-| [docs/mvp-extraction-poc.md](docs/mvp-extraction-poc.md) | The MVP question, the test method, how to run it, results so far |
+| [docs/mvp-extraction-poc.md](docs/mvp-extraction-poc.md) | The MVP question, the test method, how to run it, and an index of results per model |
 | [docs/how-the-test-works.md](docs/how-the-test-works.md) | Plain-language guide to the four strategies, the exact prompts, and the size and cost of a run |
 | [docs/research/how-llms-read-the-web.md](docs/research/how-llms-read-the-web.md) | How Claude, Gemini and ChatGPT fetch pages, and related papers |
 | [docs/deferred-concerns.md](docs/deferred-concerns.md) | Security, legal and cost questions parked until the proof of concept is done |
